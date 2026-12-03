@@ -1,0 +1,461 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v8201] # /usr/src/tensorrt/bin/trtexec --onnx=SegFormer_B0.onnx --fp16 --workspace=256 --warmUp=2000 --iterations=150 --avgRuns=100
+[11/21/2026-13:22:36] [I] === Model Options ===
+[11/21/2026-13:22:36] [I] Format: ONNX
+[11/21/2026-13:22:36] [I] Model: SegFormer_B0.onnx
+[11/21/2026-13:22:36] [I] Output:
+[11/21/2026-13:22:36] [I] === Build Options ===
+[11/21/2026-13:22:36] [I] Max batch: explicit batch
+[11/21/2026-13:22:36] [I] Workspace: 256 MiB
+[11/21/2026-13:22:36] [I] minTiming: 1
+[11/21/2026-13:22:36] [I] avgTiming: 8
+[11/21/2026-13:22:36] [I] Precision: FP32+FP16
+[11/21/2026-13:22:36] [I] Calibration: 
+[11/21/2026-13:22:36] [I] Refit: Disabled
+[11/21/2026-13:22:36] [I] Sparsity: Disabled
+[11/21/2026-13:22:36] [I] Safe mode: Disabled
+[11/21/2026-13:22:36] [I] DirectIO mode: Disabled
+[11/21/2026-13:22:36] [I] Restricted mode: Disabled
+[11/21/2026-13:22:36] [I] Save engine: 
+[11/21/2026-13:22:36] [I] Load engine: 
+[11/21/2026-13:22:36] [I] Profiling verbosity: 0
+[11/21/2026-13:22:36] [I] Tactic sources: Using default tactic sources
+[11/21/2026-13:22:36] [I] timingCacheMode: local
+[11/21/2026-13:22:36] [I] timingCacheFile: 
+[11/21/2026-13:22:36] [I] Input(s)s format: fp32:CHW
+[11/21/2026-13:22:36] [I] Output(s)s format: fp32:CHW
+[11/21/2026-13:22:36] [I] Input build shapes: model
+[11/21/2026-13:22:36] [I] Input calibration shapes: model
+[11/21/2026-13:22:36] [I] === System Options ===
+[11/21/2026-13:22:36] [I] Device: 0
+[11/21/2026-13:22:36] [I] DLACore: 
+[11/21/2026-13:22:36] [I] Plugins:
+[11/21/2026-13:22:36] [I] === Inference Options ===
+[11/21/2026-13:22:36] [I] Batch: Explicit
+[11/21/2026-13:22:36] [I] Input inference shapes: model
+[11/21/2026-13:22:36] [I] Iterations: 150
+[11/21/2026-13:22:36] [I] Duration: 3s (+ 2000ms warm up)
+[11/21/2026-13:22:36] [I] Sleep time: 0ms
+[11/21/2026-13:22:36] [I] Idle time: 0ms
+[11/21/2026-13:22:36] [I] Streams: 1
+[11/21/2026-13:22:36] [I] ExposeDMA: Disabled
+[11/21/2026-13:22:36] [I] Data transfers: Enabled
+[11/21/2026-13:22:36] [I] Spin-wait: Disabled
+[11/21/2026-13:22:36] [I] Multithreading: Disabled
+[11/21/2026-13:22:36] [I] CUDA Graph: Disabled
+[11/21/2026-13:22:36] [I] Separate profiling: Disabled
+[11/21/2026-13:22:36] [I] Time Deserialize: Disabled
+[11/21/2026-13:22:36] [I] Time Refit: Disabled
+[11/21/2026-13:22:36] [I] Skip inference: Disabled
+[11/21/2026-13:22:36] [I] Inputs:
+[11/21/2026-13:22:36] [I] === Reporting Options ===
+[11/21/2026-13:22:36] [I] Verbose: Disabled
+[11/21/2026-13:22:36] [I] Averages: 100 inferences
+[11/21/2026-13:22:36] [I] Percentile: 99
+[11/21/2026-13:22:36] [I] Dump refittable layers:Disabled
+[11/21/2026-13:22:36] [I] Dump output: Disabled
+[11/21/2026-13:22:36] [I] Profile: Disabled
+[11/21/2026-13:22:36] [I] Export timing to JSON file: 
+[11/21/2026-13:22:36] [I] Export output to JSON file: 
+[11/21/2026-13:22:36] [I] Export profile to JSON file: 
+[11/21/2026-13:22:36] [I] 
+[11/21/2026-13:22:36] [I] === Device Information ===
+[11/21/2026-13:22:36] [I] Selected Device: NVIDIA Tegra X1
+[11/21/2026-13:22:36] [I] Compute Capability: 5.3
+[11/21/2026-13:22:36] [I] SMs: 1
+[11/21/2026-13:22:36] [I] Compute Clock Rate: 0.9216 GHz
+[11/21/2026-13:22:36] [I] Device Global Memory: 3963 MiB
+[11/21/2026-13:22:36] [I] Shared Memory per SM: 64 KiB
+[11/21/2026-13:22:36] [I] Memory Bus Width: 64 bits (ECC disabled)
+[11/21/2026-13:22:36] [I] Memory Clock Rate: 0.01275 GHz
+[11/21/2026-13:22:36] [I] 
+[11/21/2026-13:22:36] [I] TensorRT version: 8.2.1
+[11/21/2026-13:22:39] [I] [TRT] [MemUsageChange] Init CUDA: CPU +229, GPU +0, now: CPU 248, GPU 2417 (MiB)
+[11/21/2026-13:22:40] [I] [TRT] [MemUsageSnapshot] Begin constructing builder kernel library: CPU 248 MiB, GPU 2417 MiB
+[11/21/2026-13:22:40] [I] [TRT] [MemUsageSnapshot] End constructing builder kernel library: CPU 278 MiB, GPU 2446 MiB
+[11/21/2026-13:22:40] [I] Start parsing network model
+[11/21/2026-13:22:40] [I] [TRT] ----------------------------------------------------------------
+[11/21/2026-13:22:40] [I] [TRT] Input filename:   SegFormer_B0.onnx
+[11/21/2026-13:22:40] [I] [TRT] ONNX IR version:  0.0.7
+[11/21/2026-13:22:40] [I] [TRT] Opset version:    12
+[11/21/2026-13:22:40] [I] [TRT] Producer name:    pytorch
+[11/21/2026-13:22:40] [I] [TRT] Producer version: 2.14.1
+[11/21/2026-13:22:40] [I] [TRT] Domain:           
+[11/21/2026-13:22:40] [I] [TRT] Model version:    0
+[11/21/2026-13:22:40] [I] [TRT] Doc string:       
+[11/21/2026-13:22:40] [I] [TRT] ----------------------------------------------------------------
+[11/21/2026-13:22:40] [W] [TRT] onnx2trt_utils.cpp:366: Your ONNX model has been generated with INT64 weights, while TensorRT does not natively support INT64. Attempting to cast down to INT32.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1568 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1579 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1607 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1618 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1651 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1662 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1667 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1690 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1701 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:40] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1706 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:41] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1734 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:41] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1745 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:41] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1750 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:41] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1773 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:41] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1784 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:41] [W] [TRT] ShapedWeights.cpp:173: Weights onnx::MatMul_1789 has been transposed with permutation of (1, 0)! If you plan on overwriting the weights with the Refitter API, the new weights must be pre-transposed.
+[11/21/2026-13:22:41] [I] Finish parsing network model
+[11/21/2026-13:22:43] [I] [TRT] ---------- Layers Running on DLA ----------
+[11/21/2026-13:22:43] [I] [TRT] ---------- Layers Running on GPU ----------
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/patch_embeddings/proj/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/patch_embeddings/Reshape + /model/net/segformer/stages.0/patch_embeddings/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/patch_embeddings/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/patch_embeddings/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0 + (Unnamed Layer* 6) [Shuffle], /model/net/segformer/stages.0/patch_embeddings/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/patch_embeddings/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0 + (Unnamed Layer* 10) [Shuffle], /model/net/segformer/stages.0/patch_embeddings/layer_norm/Add), /model/net/segformer/stages.0/patch_embeddings/layer_norm/Sqrt), /model/net/segformer/stages.0/patch_embeddings/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/layernorm_before/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/layernorm_before/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_0 + (Unnamed Layer* 17) [Shuffle], /model/net/segformer/stages.0/blocks.0/layernorm_before/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/layernorm_before/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_1 + (Unnamed Layer* 21) [Shuffle], /model/net/segformer/stages.0/blocks.0/layernorm_before/Add), /model/net/segformer/stages.0/blocks.0/layernorm_before/Sqrt), /model/net/segformer/stages.0/blocks.0/layernorm_before/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/Transpose + /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/sequence_reduction/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1585 + (Unnamed Layer* 83) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1584 + (Unnamed Layer* 68) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/Reshape_1 + /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_2 + (Unnamed Layer* 38) [Shuffle], /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_3 + (Unnamed Layer* 42) [Shuffle], /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/layer_norm/Add), /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/layer_norm/Sqrt), /model/net/segformer/stages.0/blocks.0/attention/sequence_reduction/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Reshape_0
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 51) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_2 || Gemm_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 53) [Shuffle] + /model/net/segformer/stages.0/blocks.0/attention/Reshape_2 + /model/net/segformer/stages.0/blocks.0/attention/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1553 + (Unnamed Layer* 26) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/q_proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Reshape + /model/net/segformer/stages.0/blocks.0/attention/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 49) [Shuffle] + /model/net/segformer/stages.0/blocks.0/attention/Reshape_1 + /model/net/segformer/stages.0/blocks.0/attention/Transpose_2
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Constant_3_output_0 + (Unnamed Layer* 59) [Shuffle] + /model/net/segformer/stages.0/blocks.0/attention/Mul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 61) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Softmax
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 63) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/MatMul_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Transpose_3 + /model/net/segformer/stages.0/blocks.0/attention/Reshape_3
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/o_proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/Add
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/layernorm_after/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/layernorm_after/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_4 + (Unnamed Layer* 74) [Shuffle], /model/net/segformer/stages.0/blocks.0/layernorm_after/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/layernorm_after/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_5 + (Unnamed Layer* 78) [Shuffle], /model/net/segformer/stages.0/blocks.0/layernorm_after/Add), /model/net/segformer/stages.0/blocks.0/layernorm_after/Sqrt), /model/net/segformer/stages.0/blocks.0/layernorm_after/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/mlp/fc1/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/mlp/dwconv/Transpose + /model/net/segformer/stages.0/blocks.0/mlp/dwconv/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/mlp/dwconv/dwconv/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1591 + (Unnamed Layer* 102) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/mlp/dwconv/Reshape_1 + /model/net/segformer/stages.0/blocks.0/mlp/dwconv/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(PWN(PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_output_0 + (Unnamed Layer* 91) [Shuffle], /model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Div), /model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Erf), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_1_output_0 + (Unnamed Layer* 95) [Shuffle], /model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Add)), /model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Mul), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_2_output_0 + (Unnamed Layer* 99) [Shuffle], /model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Mul_1))
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/mlp/fc2/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/Add_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/layernorm_before/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/layernorm_before/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_6 + (Unnamed Layer* 108) [Shuffle], /model/net/segformer/stages.0/blocks.1/layernorm_before/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/layernorm_before/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_7 + (Unnamed Layer* 112) [Shuffle], /model/net/segformer/stages.0/blocks.1/layernorm_before/Add), /model/net/segformer/stages.0/blocks.1/layernorm_before/Sqrt), /model/net/segformer/stages.0/blocks.1/layernorm_before/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/Transpose + /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/sequence_reduction/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1624 + (Unnamed Layer* 174) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1623 + (Unnamed Layer* 159) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/Reshape_1 + /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_8 + (Unnamed Layer* 129) [Shuffle], /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_9 + (Unnamed Layer* 133) [Shuffle], /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/layer_norm/Add), /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/layer_norm/Sqrt), /model/net/segformer/stages.0/blocks.1/attention/sequence_reduction/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Reshape_3
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 142) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_5 || Gemm_4
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 144) [Shuffle] + /model/net/segformer/stages.0/blocks.1/attention/Reshape_2 + /model/net/segformer/stages.0/blocks.1/attention/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1592 + (Unnamed Layer* 117) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/q_proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/Reshape + /model/net/segformer/stages.0/blocks.1/attention/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 140) [Shuffle] + /model/net/segformer/stages.0/blocks.1/attention/Reshape_1 + /model/net/segformer/stages.0/blocks.1/attention/Transpose_2
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Constant_3_output_0_10 + (Unnamed Layer* 150) [Shuffle] + /model/net/segformer/stages.0/blocks.1/attention/Mul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 152) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/Softmax
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 154) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/MatMul_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/Transpose_3 + /model/net/segformer/stages.0/blocks.1/attention/Reshape_3
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/attention/o_proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/Add
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/layernorm_after/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/layernorm_after/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_11 + (Unnamed Layer* 165) [Shuffle], /model/net/segformer/stages.0/blocks.1/layernorm_after/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/layernorm_after/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_12 + (Unnamed Layer* 169) [Shuffle], /model/net/segformer/stages.0/blocks.1/layernorm_after/Add), /model/net/segformer/stages.0/blocks.1/layernorm_after/Sqrt), /model/net/segformer/stages.0/blocks.1/layernorm_after/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/mlp/fc1/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/mlp/dwconv/Transpose + /model/net/segformer/stages.0/blocks.1/mlp/dwconv/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/mlp/dwconv/dwconv/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1630 + (Unnamed Layer* 193) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/mlp/dwconv/Reshape_1 + /model/net/segformer/stages.0/blocks.1/mlp/dwconv/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(PWN(PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_output_0_13 + (Unnamed Layer* 182) [Shuffle], /model/net/segformer/stages.0/blocks.1/mlp/activation_fn/Div), /model/net/segformer/stages.0/blocks.1/mlp/activation_fn/Erf), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_1_output_0_14 + (Unnamed Layer* 186) [Shuffle], /model/net/segformer/stages.0/blocks.1/mlp/activation_fn/Add)), /model/net/segformer/stages.0/blocks.1/mlp/activation_fn/Mul), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_2_output_0_15 + (Unnamed Layer* 190) [Shuffle], /model/net/segformer/stages.0/blocks.1/mlp/activation_fn/Mul_1))
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/mlp/fc2/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.1/Add_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_16 + (Unnamed Layer* 199) [Shuffle], /model/net/segformer/stages.0/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_17 + (Unnamed Layer* 203) [Shuffle], /model/net/segformer/stages.0/layer_norm/Add), /model/net/segformer/stages.0/layer_norm/Sqrt), /model/net/segformer/stages.0/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/Reshape + /model/net/segformer/stages.0/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/patch_embeddings/proj/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/patch_embeddings/Reshape + /model/net/segformer/stages.1/patch_embeddings/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/patch_embeddings/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/patch_embeddings/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_18 + (Unnamed Layer* 215) [Shuffle], /model/net/segformer/stages.1/patch_embeddings/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/patch_embeddings/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_19 + (Unnamed Layer* 219) [Shuffle], /model/net/segformer/stages.1/patch_embeddings/layer_norm/Add), /model/net/segformer/stages.1/patch_embeddings/layer_norm/Sqrt), /model/net/segformer/stages.1/patch_embeddings/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/layernorm_before/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/layernorm_before/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_20 + (Unnamed Layer* 226) [Shuffle], /model/net/segformer/stages.1/blocks.0/layernorm_before/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/layernorm_before/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_21 + (Unnamed Layer* 230) [Shuffle], /model/net/segformer/stages.1/blocks.0/layernorm_before/Add), /model/net/segformer/stages.1/blocks.0/layernorm_before/Sqrt), /model/net/segformer/stages.1/blocks.0/layernorm_before/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/Transpose + /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/sequence_reduction/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1668 + (Unnamed Layer* 293) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/Reshape_1 + /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_22 + (Unnamed Layer* 247) [Shuffle], /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_23 + (Unnamed Layer* 251) [Shuffle], /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/layer_norm/Add), /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/layer_norm/Sqrt), /model/net/segformer/stages.1/blocks.0/attention/sequence_reduction/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Reshape_6
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 260) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_8 || Gemm_7
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 262) [Shuffle] + /model/net/segformer/stages.1/blocks.0/attention/Reshape_2 + /model/net/segformer/stages.1/blocks.0/attention/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1636 + (Unnamed Layer* 235) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/q_proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/Reshape + /model/net/segformer/stages.1/blocks.0/attention/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 258) [Shuffle] + /model/net/segformer/stages.1/blocks.0/attention/Reshape_1 + /model/net/segformer/stages.1/blocks.0/attention/Transpose_2
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Constant_3_output_0_24 + (Unnamed Layer* 268) [Shuffle] + /model/net/segformer/stages.1/blocks.0/attention/Mul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 270) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/Softmax
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 272) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/MatMul_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/attention/Transpose_3 + Reshape_9 + (Unnamed Layer* 276) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_10
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 278) [Shuffle] + Reshape_11
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/Add
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/layernorm_after/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/layernorm_after/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_25 + (Unnamed Layer* 284) [Shuffle], /model/net/segformer/stages.1/blocks.0/layernorm_after/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/layernorm_after/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_26 + (Unnamed Layer* 288) [Shuffle], /model/net/segformer/stages.1/blocks.0/layernorm_after/Add), /model/net/segformer/stages.1/blocks.0/layernorm_after/Sqrt), /model/net/segformer/stages.1/blocks.0/layernorm_after/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/mlp/fc1/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/mlp/dwconv/Transpose + /model/net/segformer/stages.1/blocks.0/mlp/dwconv/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/mlp/dwconv/dwconv/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1674 + (Unnamed Layer* 312) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/mlp/dwconv/Reshape_1 + /model/net/segformer/stages.1/blocks.0/mlp/dwconv/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(PWN(PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_output_0_27 + (Unnamed Layer* 301) [Shuffle], /model/net/segformer/stages.1/blocks.0/mlp/activation_fn/Div), /model/net/segformer/stages.1/blocks.0/mlp/activation_fn/Erf), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_1_output_0_28 + (Unnamed Layer* 305) [Shuffle], /model/net/segformer/stages.1/blocks.0/mlp/activation_fn/Add)), /model/net/segformer/stages.1/blocks.0/mlp/activation_fn/Mul), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_2_output_0_29 + (Unnamed Layer* 309) [Shuffle], /model/net/segformer/stages.1/blocks.0/mlp/activation_fn/Mul_1))
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/mlp/fc2/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.0/Add_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/layernorm_before/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/layernorm_before/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_30 + (Unnamed Layer* 318) [Shuffle], /model/net/segformer/stages.1/blocks.1/layernorm_before/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/layernorm_before/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_31 + (Unnamed Layer* 322) [Shuffle], /model/net/segformer/stages.1/blocks.1/layernorm_before/Add), /model/net/segformer/stages.1/blocks.1/layernorm_before/Sqrt), /model/net/segformer/stages.1/blocks.1/layernorm_before/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/Transpose + /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/sequence_reduction/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1707 + (Unnamed Layer* 385) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/Reshape_1 + /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_32 + (Unnamed Layer* 339) [Shuffle], /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_33 + (Unnamed Layer* 343) [Shuffle], /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/layer_norm/Add), /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/layer_norm/Sqrt), /model/net/segformer/stages.1/blocks.1/attention/sequence_reduction/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Reshape_12
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 352) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_14 || Gemm_13
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 354) [Shuffle] + /model/net/segformer/stages.1/blocks.1/attention/Reshape_2 + /model/net/segformer/stages.1/blocks.1/attention/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1675 + (Unnamed Layer* 327) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/q_proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/Reshape + /model/net/segformer/stages.1/blocks.1/attention/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 350) [Shuffle] + /model/net/segformer/stages.1/blocks.1/attention/Reshape_1 + /model/net/segformer/stages.1/blocks.1/attention/Transpose_2
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Constant_3_output_0_34 + (Unnamed Layer* 360) [Shuffle] + /model/net/segformer/stages.1/blocks.1/attention/Mul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 362) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/Softmax
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 364) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/MatMul_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/attention/Transpose_3 + Reshape_15 + (Unnamed Layer* 368) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_16
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 370) [Shuffle] + Reshape_17
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/Add
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/layernorm_after/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/layernorm_after/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_35 + (Unnamed Layer* 376) [Shuffle], /model/net/segformer/stages.1/blocks.1/layernorm_after/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/layernorm_after/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_36 + (Unnamed Layer* 380) [Shuffle], /model/net/segformer/stages.1/blocks.1/layernorm_after/Add), /model/net/segformer/stages.1/blocks.1/layernorm_after/Sqrt), /model/net/segformer/stages.1/blocks.1/layernorm_after/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/mlp/fc1/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/mlp/dwconv/Transpose + /model/net/segformer/stages.1/blocks.1/mlp/dwconv/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/mlp/dwconv/dwconv/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1713 + (Unnamed Layer* 404) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/mlp/dwconv/Reshape_1 + /model/net/segformer/stages.1/blocks.1/mlp/dwconv/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(PWN(PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_output_0_37 + (Unnamed Layer* 393) [Shuffle], /model/net/segformer/stages.1/blocks.1/mlp/activation_fn/Div), /model/net/segformer/stages.1/blocks.1/mlp/activation_fn/Erf), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_1_output_0_38 + (Unnamed Layer* 397) [Shuffle], /model/net/segformer/stages.1/blocks.1/mlp/activation_fn/Add)), /model/net/segformer/stages.1/blocks.1/mlp/activation_fn/Mul), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_2_output_0_39 + (Unnamed Layer* 401) [Shuffle], /model/net/segformer/stages.1/blocks.1/mlp/activation_fn/Mul_1))
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/mlp/fc2/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/blocks.1/Add_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_40 + (Unnamed Layer* 410) [Shuffle], /model/net/segformer/stages.1/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_41 + (Unnamed Layer* 414) [Shuffle], /model/net/segformer/stages.1/layer_norm/Add), /model/net/segformer/stages.1/layer_norm/Sqrt), /model/net/segformer/stages.1/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.1/Reshape + /model/net/segformer/stages.1/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/patch_embeddings/proj/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/patch_embeddings/Reshape + /model/net/segformer/stages.2/patch_embeddings/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/patch_embeddings/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/patch_embeddings/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_42 + (Unnamed Layer* 426) [Shuffle], /model/net/segformer/stages.2/patch_embeddings/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/patch_embeddings/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_43 + (Unnamed Layer* 430) [Shuffle], /model/net/segformer/stages.2/patch_embeddings/layer_norm/Add), /model/net/segformer/stages.2/patch_embeddings/layer_norm/Sqrt), /model/net/segformer/stages.2/patch_embeddings/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/layernorm_before/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/layernorm_before/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_44 + (Unnamed Layer* 437) [Shuffle], /model/net/segformer/stages.2/blocks.0/layernorm_before/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/layernorm_before/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_45 + (Unnamed Layer* 441) [Shuffle], /model/net/segformer/stages.2/blocks.0/layernorm_before/Add), /model/net/segformer/stages.2/blocks.0/layernorm_before/Sqrt), /model/net/segformer/stages.2/blocks.0/layernorm_before/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/Transpose + /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/sequence_reduction/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1751 + (Unnamed Layer* 504) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/Reshape_1 + /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_46 + (Unnamed Layer* 458) [Shuffle], /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_47 + (Unnamed Layer* 462) [Shuffle], /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/layer_norm/Add), /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/layer_norm/Sqrt), /model/net/segformer/stages.2/blocks.0/attention/sequence_reduction/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Reshape_18
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 471) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_20 || Gemm_19
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 473) [Shuffle] + /model/net/segformer/stages.2/blocks.0/attention/Reshape_2 + /model/net/segformer/stages.2/blocks.0/attention/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1719 + (Unnamed Layer* 446) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/q_proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/Reshape + /model/net/segformer/stages.2/blocks.0/attention/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 469) [Shuffle] + /model/net/segformer/stages.2/blocks.0/attention/Reshape_1 + /model/net/segformer/stages.2/blocks.0/attention/Transpose_2
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Constant_3_output_0_48 + (Unnamed Layer* 479) [Shuffle] + /model/net/segformer/stages.2/blocks.0/attention/Mul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 481) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/Softmax
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 483) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/MatMul_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/attention/Transpose_3 + Reshape_21 + (Unnamed Layer* 487) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_22
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 489) [Shuffle] + Reshape_23
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/Add
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/layernorm_after/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/layernorm_after/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_49 + (Unnamed Layer* 495) [Shuffle], /model/net/segformer/stages.2/blocks.0/layernorm_after/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/layernorm_after/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_50 + (Unnamed Layer* 499) [Shuffle], /model/net/segformer/stages.2/blocks.0/layernorm_after/Add), /model/net/segformer/stages.2/blocks.0/layernorm_after/Sqrt), /model/net/segformer/stages.2/blocks.0/layernorm_after/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/mlp/fc1/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/mlp/dwconv/Transpose + /model/net/segformer/stages.2/blocks.0/mlp/dwconv/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/mlp/dwconv/dwconv/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1757 + (Unnamed Layer* 523) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/mlp/dwconv/Reshape_1 + /model/net/segformer/stages.2/blocks.0/mlp/dwconv/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(PWN(PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_output_0_51 + (Unnamed Layer* 512) [Shuffle], /model/net/segformer/stages.2/blocks.0/mlp/activation_fn/Div), /model/net/segformer/stages.2/blocks.0/mlp/activation_fn/Erf), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_1_output_0_52 + (Unnamed Layer* 516) [Shuffle], /model/net/segformer/stages.2/blocks.0/mlp/activation_fn/Add)), /model/net/segformer/stages.2/blocks.0/mlp/activation_fn/Mul), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_2_output_0_53 + (Unnamed Layer* 520) [Shuffle], /model/net/segformer/stages.2/blocks.0/mlp/activation_fn/Mul_1))
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/mlp/fc2/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.0/Add_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/layernorm_before/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/layernorm_before/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_54 + (Unnamed Layer* 529) [Shuffle], /model/net/segformer/stages.2/blocks.1/layernorm_before/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/layernorm_before/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_55 + (Unnamed Layer* 533) [Shuffle], /model/net/segformer/stages.2/blocks.1/layernorm_before/Add), /model/net/segformer/stages.2/blocks.1/layernorm_before/Sqrt), /model/net/segformer/stages.2/blocks.1/layernorm_before/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/Transpose + /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/sequence_reduction/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1790 + (Unnamed Layer* 596) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/Reshape_1 + /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_56 + (Unnamed Layer* 550) [Shuffle], /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_57 + (Unnamed Layer* 554) [Shuffle], /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/layer_norm/Add), /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/layer_norm/Sqrt), /model/net/segformer/stages.2/blocks.1/attention/sequence_reduction/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Reshape_24
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 563) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_26 || Gemm_25
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 565) [Shuffle] + /model/net/segformer/stages.2/blocks.1/attention/Reshape_2 + /model/net/segformer/stages.2/blocks.1/attention/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1758 + (Unnamed Layer* 538) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/q_proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/Reshape + /model/net/segformer/stages.2/blocks.1/attention/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 561) [Shuffle] + /model/net/segformer/stages.2/blocks.1/attention/Reshape_1 + /model/net/segformer/stages.2/blocks.1/attention/Transpose_2
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.0/blocks.0/attention/Constant_3_output_0_58 + (Unnamed Layer* 571) [Shuffle] + /model/net/segformer/stages.2/blocks.1/attention/Mul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 573) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/Softmax
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 575) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/MatMul_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/attention/Transpose_3 + Reshape_27 + (Unnamed Layer* 579) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] Gemm_28
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] (Unnamed Layer* 581) [Shuffle] + Reshape_29
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/Add
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/layernorm_after/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/layernorm_after/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_59 + (Unnamed Layer* 587) [Shuffle], /model/net/segformer/stages.2/blocks.1/layernorm_after/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/layernorm_after/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_60 + (Unnamed Layer* 591) [Shuffle], /model/net/segformer/stages.2/blocks.1/layernorm_after/Add), /model/net/segformer/stages.2/blocks.1/layernorm_after/Sqrt), /model/net/segformer/stages.2/blocks.1/layernorm_after/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/mlp/fc1/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/mlp/dwconv/Transpose + /model/net/segformer/stages.2/blocks.1/mlp/dwconv/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/mlp/dwconv/dwconv/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1796 + (Unnamed Layer* 615) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/mlp/dwconv/Reshape_1 + /model/net/segformer/stages.2/blocks.1/mlp/dwconv/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(PWN(PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_output_0_61 + (Unnamed Layer* 604) [Shuffle], /model/net/segformer/stages.2/blocks.1/mlp/activation_fn/Div), /model/net/segformer/stages.2/blocks.1/mlp/activation_fn/Erf), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_1_output_0_62 + (Unnamed Layer* 608) [Shuffle], /model/net/segformer/stages.2/blocks.1/mlp/activation_fn/Add)), /model/net/segformer/stages.2/blocks.1/mlp/activation_fn/Mul), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_2_output_0_63 + (Unnamed Layer* 612) [Shuffle], /model/net/segformer/stages.2/blocks.1/mlp/activation_fn/Mul_1))
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/mlp/fc2/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/blocks.1/Add_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_64 + (Unnamed Layer* 621) [Shuffle], /model/net/segformer/stages.2/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_65 + (Unnamed Layer* 625) [Shuffle], /model/net/segformer/stages.2/layer_norm/Add), /model/net/segformer/stages.2/layer_norm/Sqrt), /model/net/segformer/stages.2/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.2/Reshape + /model/net/segformer/stages.2/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/patch_embeddings/proj/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] {ForeignNode[_v_1221 + (Unnamed Layer* 657) [Shuffle].../model/net/segformer/stages.3/blocks.0/mlp/dwconv/Transpose + /model/net/segformer/stages.3/blocks.0/mlp/dwconv/Reshape]}
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/blocks.0/mlp/dwconv/dwconv/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] {ForeignNode[_v_1226 + (Unnamed Layer* 728) [Shuffle].../model/net/segformer/stages.3/blocks.1/mlp/dwconv/Transpose + /model/net/segformer/stages.3/blocks.1/mlp/dwconv/Reshape]}
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1867 + (Unnamed Layer* 803) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_projections.0/Reshape + /model/net/decode_head/linear_projections.0/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_projections.0/proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Transpose + /model/net/decode_head/Reshape
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Resize
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1886 + (Unnamed Layer* 812) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_projections.1/Reshape + /model/net/decode_head/linear_projections.1/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_projections.1/proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Transpose_1 + /model/net/decode_head/Reshape_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Resize_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1893 + (Unnamed Layer* 821) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_projections.2/Reshape + /model/net/decode_head/linear_projections.2/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_projections.2/proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Transpose_2 + /model/net/decode_head/Reshape_2
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Resize_2
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/blocks.1/mlp/dwconv/dwconv/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1900 + (Unnamed Layer* 830) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] onnx::MatMul_1861 + (Unnamed Layer* 784) [Shuffle]
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/blocks.1/mlp/dwconv/Reshape_1 + /model/net/segformer/stages.3/blocks.1/mlp/dwconv/Transpose_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(PWN(PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_output_0_85 + (Unnamed Layer* 773) [Shuffle], /model/net/segformer/stages.3/blocks.1/mlp/activation_fn/Div), /model/net/segformer/stages.3/blocks.1/mlp/activation_fn/Erf), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_1_output_0_86 + (Unnamed Layer* 777) [Shuffle], /model/net/segformer/stages.3/blocks.1/mlp/activation_fn/Add)), /model/net/segformer/stages.3/blocks.1/mlp/activation_fn/Mul), PWN(/model/net/segformer/stages.0/blocks.0/mlp/activation_fn/Constant_2_output_0_87 + (Unnamed Layer* 781) [Shuffle], /model/net/segformer/stages.3/blocks.1/mlp/activation_fn/Mul_1))
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/blocks.1/mlp/fc2/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/blocks.1/Add_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/layer_norm/ReduceMean
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/layer_norm/Sub
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_output_0_88 + (Unnamed Layer* 790) [Shuffle], /model/net/segformer/stages.3/layer_norm/Pow)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/layer_norm/ReduceMean_1
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/net/segformer/stages.0/patch_embeddings/layer_norm/Constant_1_output_0_89 + (Unnamed Layer* 794) [Shuffle], /model/net/segformer/stages.3/layer_norm/Add), /model/net/segformer/stages.3/layer_norm/Sqrt), /model/net/segformer/stages.3/layer_norm/Div)
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/segformer/stages.3/Reshape + /model/net/segformer/stages.3/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_projections.3/Reshape + /model/net/decode_head/linear_projections.3/Transpose
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_projections.3/proj/MatMul
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Transpose_3 + /model/net/decode_head/Reshape_3
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Resize_3
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Resize_3_output_0 copy
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Resize_2_output_0 copy
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Resize_1_output_0 copy
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/Resize_output_0 copy
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/linear_fuse/Conv + /model/net/decode_head/activation/Relu
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/net/decode_head/classifier/Conv
+[11/21/2026-13:22:43] [I] [TRT] [GpuLayer] /model/Resize
+[11/21/2026-13:22:45] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +158, GPU +145, now: CPU 455, GPU 2625 (MiB)
+[11/21/2026-13:22:48] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +240, GPU +242, now: CPU 695, GPU 2867 (MiB)
+[11/21/2026-13:22:48] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[11/21/2026-13:39:26] [I] [TRT] Some tactics do not have sufficient workspace memory to run. Increasing workspace size may increase performance, please check verbose output.

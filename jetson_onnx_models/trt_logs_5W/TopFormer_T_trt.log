@@ -1,0 +1,277 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v8201] # /usr/src/tensorrt/bin/trtexec --onnx=TopFormer_T.onnx --fp16 --workspace=1024 --warmUp=2000 --iterations=150 --avgRuns=100
+[11/21/2026-12:31:25] [I] === Model Options ===
+[11/21/2026-12:31:25] [I] Format: ONNX
+[11/21/2026-12:31:25] [I] Model: TopFormer_T.onnx
+[11/21/2026-12:31:25] [I] Output:
+[11/21/2026-12:31:25] [I] === Build Options ===
+[11/21/2026-12:31:25] [I] Max batch: explicit batch
+[11/21/2026-12:31:25] [I] Workspace: 1024 MiB
+[11/21/2026-12:31:25] [I] minTiming: 1
+[11/21/2026-12:31:25] [I] avgTiming: 8
+[11/21/2026-12:31:25] [I] Precision: FP32+FP16
+[11/21/2026-12:31:25] [I] Calibration: 
+[11/21/2026-12:31:25] [I] Refit: Disabled
+[11/21/2026-12:31:25] [I] Sparsity: Disabled
+[11/21/2026-12:31:25] [I] Safe mode: Disabled
+[11/21/2026-12:31:25] [I] DirectIO mode: Disabled
+[11/21/2026-12:31:25] [I] Restricted mode: Disabled
+[11/21/2026-12:31:25] [I] Save engine: 
+[11/21/2026-12:31:25] [I] Load engine: 
+[11/21/2026-12:31:25] [I] Profiling verbosity: 0
+[11/21/2026-12:31:25] [I] Tactic sources: Using default tactic sources
+[11/21/2026-12:31:25] [I] timingCacheMode: local
+[11/21/2026-12:31:25] [I] timingCacheFile: 
+[11/21/2026-12:31:25] [I] Input(s)s format: fp32:CHW
+[11/21/2026-12:31:25] [I] Output(s)s format: fp32:CHW
+[11/21/2026-12:31:25] [I] Input build shapes: model
+[11/21/2026-12:31:25] [I] Input calibration shapes: model
+[11/21/2026-12:31:25] [I] === System Options ===
+[11/21/2026-12:31:25] [I] Device: 0
+[11/21/2026-12:31:25] [I] DLACore: 
+[11/21/2026-12:31:25] [I] Plugins:
+[11/21/2026-12:31:25] [I] === Inference Options ===
+[11/21/2026-12:31:25] [I] Batch: Explicit
+[11/21/2026-12:31:25] [I] Input inference shapes: model
+[11/21/2026-12:31:25] [I] Iterations: 150
+[11/21/2026-12:31:25] [I] Duration: 3s (+ 2000ms warm up)
+[11/21/2026-12:31:25] [I] Sleep time: 0ms
+[11/21/2026-12:31:25] [I] Idle time: 0ms
+[11/21/2026-12:31:25] [I] Streams: 1
+[11/21/2026-12:31:25] [I] ExposeDMA: Disabled
+[11/21/2026-12:31:25] [I] Data transfers: Enabled
+[11/21/2026-12:31:25] [I] Spin-wait: Disabled
+[11/21/2026-12:31:25] [I] Multithreading: Disabled
+[11/21/2026-12:31:25] [I] CUDA Graph: Disabled
+[11/21/2026-12:31:25] [I] Separate profiling: Disabled
+[11/21/2026-12:31:25] [I] Time Deserialize: Disabled
+[11/21/2026-12:31:25] [I] Time Refit: Disabled
+[11/21/2026-12:31:25] [I] Skip inference: Disabled
+[11/21/2026-12:31:25] [I] Inputs:
+[11/21/2026-12:31:25] [I] === Reporting Options ===
+[11/21/2026-12:31:25] [I] Verbose: Disabled
+[11/21/2026-12:31:25] [I] Averages: 100 inferences
+[11/21/2026-12:31:25] [I] Percentile: 99
+[11/21/2026-12:31:25] [I] Dump refittable layers:Disabled
+[11/21/2026-12:31:25] [I] Dump output: Disabled
+[11/21/2026-12:31:25] [I] Profile: Disabled
+[11/21/2026-12:31:25] [I] Export timing to JSON file: 
+[11/21/2026-12:31:25] [I] Export output to JSON file: 
+[11/21/2026-12:31:25] [I] Export profile to JSON file: 
+[11/21/2026-12:31:25] [I] 
+[11/21/2026-12:31:25] [I] === Device Information ===
+[11/21/2026-12:31:25] [I] Selected Device: NVIDIA Tegra X1
+[11/21/2026-12:31:25] [I] Compute Capability: 5.3
+[11/21/2026-12:31:25] [I] SMs: 1
+[11/21/2026-12:31:25] [I] Compute Clock Rate: 0.9216 GHz
+[11/21/2026-12:31:25] [I] Device Global Memory: 3963 MiB
+[11/21/2026-12:31:25] [I] Shared Memory per SM: 64 KiB
+[11/21/2026-12:31:25] [I] Memory Bus Width: 64 bits (ECC disabled)
+[11/21/2026-12:31:25] [I] Memory Clock Rate: 0.01275 GHz
+[11/21/2026-12:31:25] [I] 
+[11/21/2026-12:31:25] [I] TensorRT version: 8.2.1
+[11/21/2026-12:31:28] [I] [TRT] [MemUsageChange] Init CUDA: CPU +229, GPU +0, now: CPU 248, GPU 2387 (MiB)
+[11/21/2026-12:31:28] [I] [TRT] [MemUsageSnapshot] Begin constructing builder kernel library: CPU 248 MiB, GPU 2387 MiB
+[11/21/2026-12:31:28] [I] [TRT] [MemUsageSnapshot] End constructing builder kernel library: CPU 278 MiB, GPU 2417 MiB
+[11/21/2026-12:31:28] [I] Start parsing network model
+[11/21/2026-12:31:28] [I] [TRT] ----------------------------------------------------------------
+[11/21/2026-12:31:28] [I] [TRT] Input filename:   TopFormer_T.onnx
+[11/21/2026-12:31:28] [I] [TRT] ONNX IR version:  0.0.7
+[11/21/2026-12:31:28] [I] [TRT] Opset version:    12
+[11/21/2026-12:31:28] [I] [TRT] Producer name:    pytorch
+[11/21/2026-12:31:28] [I] [TRT] Producer version: 2.14.1
+[11/21/2026-12:31:28] [I] [TRT] Domain:           
+[11/21/2026-12:31:28] [I] [TRT] Model version:    0
+[11/21/2026-12:31:28] [I] [TRT] Doc string:       
+[11/21/2026-12:31:28] [I] [TRT] ----------------------------------------------------------------
+[11/21/2026-12:31:29] [W] [TRT] onnx2trt_utils.cpp:366: Your ONNX model has been generated with INT64 weights, while TensorRT does not natively support INT64. Attempting to cast down to INT32.
+[11/21/2026-12:31:29] [I] Finish parsing network model
+[11/21/2026-12:31:29] [I] [TRT] ---------- Layers Running on DLA ----------
+[11/21/2026-12:31:29] [I] [TRT] ---------- Layers Running on GPU ----------
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stem/stem.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stem/stem.2/HardSigmoid), /model/stem/stem.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage1/stage1.0/conv/conv.0/conv.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage1/stage1.0/conv/conv.0/conv.0.2/HardSigmoid), /model/stage1/stage1.0/conv/conv.0/conv.0.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage1/stage1.0/conv/conv.1/conv.1.0/Conv + /model/stage1/stage1.0/Add
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage1/stage1.1/conv/conv.0/conv.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage1/stage1.1/conv/conv.0/conv.0.2/HardSigmoid), /model/stage1/stage1.1/conv/conv.0/conv.0.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage1/stage1.1/conv/conv.1/conv.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage1/stage1.1/conv/conv.1/conv.1.2/HardSigmoid), /model/stage1/stage1.1/conv/conv.1/conv.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage1/stage1.1/conv/conv.2/conv.2.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage2/stage2.0/conv/conv.0/conv.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/AveragePool
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage2/stage2.0/conv/conv.0/conv.0.2/HardSigmoid), /model/stage2/stage2.0/conv/conv.0/conv.0.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage2/stage2.0/conv/conv.1/conv.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage2/stage2.0/conv/conv.1/conv.1.2/HardSigmoid), /model/stage2/stage2.0/conv/conv.1/conv.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage2/stage2.0/conv/conv.2/conv.2.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage2/stage2.1/conv/conv.0/conv.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage2/stage2.1/conv/conv.0/conv.0.2/HardSigmoid), /model/stage2/stage2.1/conv/conv.0/conv.0.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage2/stage2.1/conv/conv.1/conv.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage2/stage2.1/conv/conv.1/conv.1.2/HardSigmoid), /model/stage2/stage2.1/conv/conv.1/conv.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage2/stage2.1/conv/conv.2/conv.2.0/Conv + /model/stage2/stage2.1/Add
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim2/local_emb/local_emb.0/Conv || /model/stage3/stage3.0/conv/conv.0/conv.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/AveragePool_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage3/stage3.0/conv/conv.0/conv.0.2/HardSigmoid), /model/stage3/stage3.0/conv/conv.0/conv.0.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage3/stage3.0/conv/conv.1/conv.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage3/stage3.0/conv/conv.1/conv.1.2/HardSigmoid), /model/stage3/stage3.0/conv/conv.1/conv.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage3/stage3.0/conv/conv.2/conv.2.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage3/stage3.1/conv/conv.0/conv.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage3/stage3.1/conv/conv.0/conv.0.2/HardSigmoid), /model/stage3/stage3.1/conv/conv.0/conv.0.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage3/stage3.1/conv/conv.1/conv.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage3/stage3.1/conv/conv.1/conv.1.2/HardSigmoid), /model/stage3/stage3.1/conv/conv.1/conv.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage3/stage3.1/conv/conv.2/conv.2.0/Conv + /model/stage3/stage3.1/Add
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim3/local_emb/local_emb.0/Conv || /model/stage4/stage4.0/conv/conv.0/conv.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/AveragePool_2
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage4/stage4.0/conv/conv.0/conv.0.2/HardSigmoid), /model/stage4/stage4.0/conv/conv.0/conv.0.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage4/stage4.0/conv/conv.1/conv.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage4/stage4.0/conv/conv.1/conv.1.2/HardSigmoid), /model/stage4/stage4.0/conv/conv.1/conv.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage4/stage4.0/conv/conv.2/conv.2.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage4/stage4.1/conv/conv.0/conv.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage4/stage4.1/conv/conv.0/conv.0.2/HardSigmoid), /model/stage4/stage4.1/conv/conv.0/conv.0.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage4/stage4.1/conv/conv.1/conv.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/stage4/stage4.1/conv/conv.1/conv.1.2/HardSigmoid), /model/stage4/stage4.1/conv/conv.1/conv.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/stage4/stage4.1/conv/conv.2/conv.2.0/Conv + /model/stage4/stage4.1/Add
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/AveragePool_3
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim4/local_emb/local_emb.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/AveragePool_output_0 copy
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/AveragePool_1_output_0 copy
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/AveragePool_2_output_0 copy
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/AveragePool_3_output_0 copy
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/to_v/to_v.0/Conv || /model/trans_blocks/trans_blocks.0/to_q/to_q.0/Conv || /model/trans_blocks/trans_blocks.0/to_k/to_k.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Reshape + /model/trans_blocks/trans_blocks.0/Transpose
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Reshape_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Reshape_2 + /model/trans_blocks/trans_blocks.0/Transpose_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/MatMul
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Constant_3_output_0 + (Unnamed Layer* 75) [Shuffle] + /model/trans_blocks/trans_blocks.0/Mul
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] (Unnamed Layer* 77) [Shuffle]
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Softmax
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] (Unnamed Layer* 79) [Shuffle]
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/MatMul_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Transpose_2 + /model/trans_blocks/trans_blocks.0/Reshape_3
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(/model/trans_blocks/trans_blocks.0/proj/proj.0/Clip)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/proj/proj.1/proj.1.0/Conv + /model/trans_blocks/trans_blocks.0/Add
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/mlp/mlp.0/mlp.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/mlp/mlp.1/mlp.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/trans_blocks/trans_blocks.0/mlp/mlp.1/mlp.1.2/HardSigmoid), /model/trans_blocks/trans_blocks.0/mlp/mlp.1/mlp.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/mlp/mlp.2/mlp.2.0/Conv + /model/trans_blocks/trans_blocks.0/Add_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/to_v/to_v.0/Conv || /model/trans_blocks/trans_blocks.1/to_q/to_q.0/Conv || /model/trans_blocks/trans_blocks.1/to_k/to_k.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/Reshape + /model/trans_blocks/trans_blocks.1/Transpose
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/Reshape_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/Reshape_2 + /model/trans_blocks/trans_blocks.1/Transpose_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/MatMul
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Constant_3_output_0_0 + (Unnamed Layer* 102) [Shuffle] + /model/trans_blocks/trans_blocks.1/Mul
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] (Unnamed Layer* 104) [Shuffle]
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/Softmax
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] (Unnamed Layer* 106) [Shuffle]
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/MatMul_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/Transpose_2 + /model/trans_blocks/trans_blocks.1/Reshape_3
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(/model/trans_blocks/trans_blocks.1/proj/proj.0/Clip)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/proj/proj.1/proj.1.0/Conv + /model/trans_blocks/trans_blocks.1/Add
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/mlp/mlp.0/mlp.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/mlp/mlp.1/mlp.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/trans_blocks/trans_blocks.1/mlp/mlp.1/mlp.1.2/HardSigmoid), /model/trans_blocks/trans_blocks.1/mlp/mlp.1/mlp.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.1/mlp/mlp.2/mlp.2.0/Conv + /model/trans_blocks/trans_blocks.1/Add_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/to_v/to_v.0/Conv || /model/trans_blocks/trans_blocks.2/to_q/to_q.0/Conv || /model/trans_blocks/trans_blocks.2/to_k/to_k.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/Reshape + /model/trans_blocks/trans_blocks.2/Transpose
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/Reshape_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/Reshape_2 + /model/trans_blocks/trans_blocks.2/Transpose_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/MatMul
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Constant_3_output_0_1 + (Unnamed Layer* 129) [Shuffle] + /model/trans_blocks/trans_blocks.2/Mul
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] (Unnamed Layer* 131) [Shuffle]
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/Softmax
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] (Unnamed Layer* 133) [Shuffle]
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/MatMul_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/Transpose_2 + /model/trans_blocks/trans_blocks.2/Reshape_3
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(/model/trans_blocks/trans_blocks.2/proj/proj.0/Clip)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/proj/proj.1/proj.1.0/Conv + /model/trans_blocks/trans_blocks.2/Add
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/mlp/mlp.0/mlp.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/mlp/mlp.1/mlp.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/trans_blocks/trans_blocks.2/mlp/mlp.1/mlp.1.2/HardSigmoid), /model/trans_blocks/trans_blocks.2/mlp/mlp.1/mlp.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.2/mlp/mlp.2/mlp.2.0/Conv + /model/trans_blocks/trans_blocks.2/Add_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/to_v/to_v.0/Conv || /model/trans_blocks/trans_blocks.3/to_q/to_q.0/Conv || /model/trans_blocks/trans_blocks.3/to_k/to_k.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/Reshape + /model/trans_blocks/trans_blocks.3/Transpose
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/Reshape_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/Reshape_2 + /model/trans_blocks/trans_blocks.3/Transpose_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/MatMul
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.0/Constant_3_output_0_2 + (Unnamed Layer* 156) [Shuffle] + /model/trans_blocks/trans_blocks.3/Mul
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] (Unnamed Layer* 158) [Shuffle]
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/Softmax
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] (Unnamed Layer* 160) [Shuffle]
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/MatMul_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/Transpose_2 + /model/trans_blocks/trans_blocks.3/Reshape_3
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(/model/trans_blocks/trans_blocks.3/proj/proj.0/Clip)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/proj/proj.1/proj.1.0/Conv + /model/trans_blocks/trans_blocks.3/Add
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/mlp/mlp.0/mlp.0.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/mlp/mlp.1/mlp.1.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/trans_blocks/trans_blocks.3/mlp/mlp.1/mlp.1.2/HardSigmoid), /model/trans_blocks/trans_blocks.3/mlp/mlp.1/mlp.1.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/trans_blocks/trans_blocks.3/mlp/mlp.2/mlp.2.0/Conv + /model/trans_blocks/trans_blocks.3/Add_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/Split_3
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/Split_4
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/Split_5
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim2/global_act/global_act.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim2/global_emb/global_emb.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim3/global_act/global_act.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim3/global_emb/global_emb.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim4/global_act/global_act.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim4/global_emb/global_emb.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim2/Resize
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim2/Resize_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim3/Resize
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim3/Resize_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim4/Resize
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/sim4/Resize_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/sim3/Sigmoid), /model/sim3/Mul), /model/sim3/Add)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(PWN(/model/sim4/Sigmoid), /model/sim4/Mul), /model/sim4/Add)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/Resize
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/Resize_1
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(PWN(PWN(PWN(/model/sim2/Sigmoid), /model/sim2/Mul), /model/sim2/Add), /model/Add), /model/Add_1)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/linear_fuse/linear_fuse.0/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] PWN(PWN(/model/linear_fuse/linear_fuse.2/HardSigmoid), /model/linear_fuse/linear_fuse.2/Mul)
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/classifier/Conv
+[11/21/2026-12:31:29] [I] [TRT] [GpuLayer] /model/Resize_2
+[11/21/2026-12:31:31] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +158, GPU +149, now: CPU 444, GPU 2597 (MiB)
+[11/21/2026-12:31:34] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +241, GPU +243, now: CPU 685, GPU 2840 (MiB)
+[11/21/2026-12:31:34] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[11/21/2026-12:47:32] [I] [TRT] Detected 1 inputs and 1 output network tensors.
+[11/21/2026-12:47:32] [I] [TRT] Total Host Persistent Memory: 129344
+[11/21/2026-12:47:32] [I] [TRT] Total Device Persistent Memory: 4711936
+[11/21/2026-12:47:32] [I] [TRT] Total Scratch Memory: 0
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 5 MiB, GPU 554 MiB
+[11/21/2026-12:47:32] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 238.836ms to assign 10 blocks to 163 nodes requiring 44957696 bytes.
+[11/21/2026-12:47:32] [I] [TRT] Total Activation Memory: 44957696
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +0, now: CPU 945, GPU 3355 (MiB)
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +1, GPU +0, now: CPU 946, GPU 3355 (MiB)
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in building engine: CPU +2, GPU +8, now: CPU 2, GPU 8 (MiB)
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 938, GPU 3354 (MiB)
+[11/21/2026-12:47:32] [I] [TRT] Loaded engine size: 5 MiB
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +0, now: CPU 941, GPU 3354 (MiB)
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +0, GPU +0, now: CPU 941, GPU 3354 (MiB)
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in engine deserialization: CPU +0, GPU +5, now: CPU 0, GPU 5 (MiB)
+[11/21/2026-12:47:32] [I] Engine built in 967.647 sec.
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +0, now: CPU 904, GPU 3354 (MiB)
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +1, GPU +0, now: CPU 905, GPU 3354 (MiB)
+[11/21/2026-12:47:32] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +47, now: CPU 0, GPU 52 (MiB)
+[11/21/2026-12:47:32] [I] Using random values for input input
+[11/21/2026-12:47:32] [I] Created input binding for input with dimensions 1x3x512x512
+[11/21/2026-12:47:32] [I] Using random values for output logits
+[11/21/2026-12:47:32] [I] Created output binding for logits with dimensions 1x3x512x512
+[11/21/2026-12:47:32] [I] Starting inference
+[11/21/2026-12:47:40] [I] Warmup completed 50 queries over 2000 ms
+[11/21/2026-12:47:40] [I] Timing trace has 150 queries over 6.07043 s
+[11/21/2026-12:47:40] [I] 
+[11/21/2026-12:47:40] [I] === Trace details ===
+[11/21/2026-12:47:40] [I] Trace averages of 100 runs:
+[11/21/2026-12:47:40] [I] Average on 100 runs - GPU latency: 39.7087 ms - Host latency: 40.4523 ms (end to end 40.4673 ms, enqueue 11.1469 ms)
+[11/21/2026-12:47:40] [I] 
+[11/21/2026-12:47:40] [I] === Performance summary ===
+[11/21/2026-12:47:40] [I] Throughput: 24.7099 qps
+[11/21/2026-12:47:40] [I] Latency: min = 40.2822 ms, max = 40.5608 ms, mean = 40.4537 ms, median = 40.46 ms, percentile(99%) = 40.5552 ms
+[11/21/2026-12:47:40] [I] End-to-End Host Latency: min = 40.2969 ms, max = 40.5759 ms, mean = 40.4687 ms, median = 40.4749 ms, percentile(99%) = 40.5703 ms
+[11/21/2026-12:47:40] [I] Enqueue Time: min = 8.96069 ms, max = 13.0544 ms, mean = 11.0746 ms, median = 11.0808 ms, percentile(99%) = 12.9672 ms
+[11/21/2026-12:47:40] [I] H2D Latency: min = 0.370605 ms, max = 0.372559 ms, mean = 0.371349 ms, median = 0.371338 ms, percentile(99%) = 0.37207 ms
+[11/21/2026-12:47:40] [I] GPU Compute Time: min = 39.5386 ms, max = 39.8179 ms, mean = 39.7103 ms, median = 39.717 ms, percentile(99%) = 39.8115 ms
+[11/21/2026-12:47:40] [I] D2H Latency: min = 0.370605 ms, max = 0.373535 ms, mean = 0.372137 ms, median = 0.37207 ms, percentile(99%) = 0.373291 ms
+[11/21/2026-12:47:40] [I] Total Host Walltime: 6.07043 s
+[11/21/2026-12:47:40] [I] Total GPU Compute Time: 5.95654 s
+[11/21/2026-12:47:40] [I] Explanations of the performance metrics are printed in the verbose logs.
+[11/21/2026-12:47:40] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v8201] # /usr/src/tensorrt/bin/trtexec --onnx=TopFormer_T.onnx --fp16 --workspace=1024 --warmUp=2000 --iterations=150 --avgRuns=100

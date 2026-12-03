@@ -10,12 +10,13 @@ import torchvision.transforms.functional as TF
 
 class CWFIDDataset(Dataset):
     """
-    Dataset loader for Crop/Weed Field Image Dataset (CWFID).
-    Compatible with both Protocol 1 (Standard 45/6/9) and Protocol 2 (Cluster-Stratified 45/6/9).
-    
+    Dataset loader for Crop/Weed Field Image Dataset (CWFID, 2015).
+    Uses the quantile-L1 distribution-balanced stratified split (45 train / 6 val / 9 test)
+    defined in datasets/splits/split_stratified.json.
+
     Classes:
       0: Background / Soil
-      1: Crop (Sugar beet / Carrot)
+      1: Crop (Carrot)
       2: Weed
     """
     def __init__(
@@ -23,35 +24,35 @@ class CWFIDDataset(Dataset):
         root_dir: str,
         target_size: Tuple[int, int] = (512, 512),
         split: str = 'test',
-        protocol: int = 1,
+        split_file: str = 'split_stratified.json',
         custom_indices: Optional[List[int]] = None,
         is_train: bool = False
     ):
         self.root_dir = root_dir
         self.target_size = target_size
         self.is_train = is_train
-        
+
         self.img_dir = os.path.join(root_dir, 'images')
         self.mask_dir = os.path.join(root_dir, 'annotations')
-        
+
         # Load split indices
         if custom_indices is not None:
             self.indices = custom_indices
         else:
-            split_file = f"cwfid_protocol{protocol}_split.json"
             split_path = os.path.join(os.path.dirname(__file__), 'splits', split_file)
             if not os.path.exists(split_path):
-                # Fallback default Protocol 1
+                # Fallback exact quantile-L1 stratified 45 / 6 / 9 split (Table S2)
                 if split == 'train':
-                    self.indices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 22, 23, 25, 27, 28, 29, 30, 31, 32, 33, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 51, 56, 57, 58]
+                    self.indices = [1, 2, 3, 5, 6, 7, 8, 9, 10, 12, 15, 16, 17, 20, 22, 23, 24, 26, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 54, 55, 56, 60]
                 elif split == 'val':
-                    self.indices = [16, 18, 24, 26, 34, 36]
+                    self.indices = [11, 14, 19, 27, 31, 59]
                 else:
-                    self.indices = [48, 49, 50, 52, 53, 54, 55, 59, 60]
+                    self.indices = [4, 13, 18, 21, 25, 50, 53, 57, 58]
             else:
                 with open(split_path, 'r') as f:
                     data = json.load(f)
-                self.indices = data[split]
+                split_dict = data['split'] if 'split' in data else data
+                self.indices = split_dict[split]
 
         # Match files by index
         self.image_files = []

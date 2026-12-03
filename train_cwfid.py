@@ -13,8 +13,8 @@ def train_cwfid(args):
     os.makedirs(args.save_dir, exist_ok=True)
 
     # 1. Dataset & Loaders
-    train_ds = CWFIDDataset(args.data_root, target_size=(args.img_size, args.img_size), split='train', protocol=args.protocol, is_train=True)
-    val_ds = CWFIDDataset(args.data_root, target_size=(args.img_size, args.img_size), split='val', protocol=args.protocol, is_train=False)
+    train_ds = CWFIDDataset(args.data_root, target_size=(args.img_size, args.img_size), split='train', is_train=True)
+    val_ds = CWFIDDataset(args.data_root, target_size=(args.img_size, args.img_size), split='val', is_train=False)
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, drop_last=True, num_workers=args.num_workers)
     val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers)
@@ -37,7 +37,7 @@ def train_cwfid(args):
     best_score = 0.0
 
     print("=" * 60)
-    print(f"Starting FRES-Net Training on CWFID Protocol {args.protocol}")
+    print("Starting FRES-Net Training on CWFID (Stratified 45/6/9 Split)")
     print(f"Params: {sum(p.numel() for p in model.parameters() if p.requires_grad)/1e6:.3f} M | Epochs: {args.epochs} | Batch: {args.batch_size}")
     print("=" * 60)
 
@@ -79,7 +79,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Train / Finetune FRES-Net on CWFID")
     parser.add_argument('--data_root', type=str, required=True, help="Path to CWFID dataset root")
     parser.add_argument('--save_dir', type=str, default='checkpoints_cwfid')
-    parser.add_argument('--protocol', type=int, default=1, choices=[1, 2])
     parser.add_argument('--width_mult', type=float, default=1.0)
     parser.add_argument('--pretrained', type=str, default=None, help="Optional pretrained weights for fine-tuning")
     parser.add_argument('--epochs', type=int, default=100)

@@ -3,7 +3,7 @@ import argparse
 import torch
 from models.fresnet import FRESNet
 
-def export_onnx(model, output_path: str, input_size=(1, 3, 512, 512), opset: int = 14):
+def export_onnx(model, output_path: str, input_size=(1, 3, 512, 512), opset: int = 12):
     model.eval()
     dummy_input = torch.randn(*input_size)
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)

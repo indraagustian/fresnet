@@ -69,7 +69,7 @@ if __name__ == '__main__':
     parser.add_argument('--dataset', type=str, default='cwfid', choices=['cwfid', 'phenobench'])
     parser.add_argument('--data_root', type=str, required=True, help="Path to dataset root folder")
     parser.add_argument('--checkpoint', type=str, required=True, help="Path to pretrained .pth checkpoint")
-    parser.add_argument('--protocol', type=int, default=1, choices=[1, 2], help="CWFID protocol (1 or 2)")
+    parser.add_argument('--split', type=str, default='test', choices=['train', 'val', 'test'])
     parser.add_argument('--width_mult', type=float, default=1.0)
     parser.add_argument('--batch_size', type=int, default=4)
     parser.add_argument('--num_workers', type=int, default=2)
@@ -83,7 +83,7 @@ if __name__ == '__main__':
     print(f"Successfully loaded checkpoint: {args.checkpoint}")
 
     if args.dataset == 'cwfid':
-        ds = CWFIDDataset(args.data_root, split='test', protocol=args.protocol, is_train=False)
+        ds = CWFIDDataset(args.data_root, split=args.split, is_train=False)
     else:
         ds = PhenoBenchDataset(args.data_root, split='val', is_train=False)
 

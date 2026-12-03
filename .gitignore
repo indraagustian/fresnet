@@ -31,11 +31,11 @@ checkpoints_*/
 *.ckpt
 
 # Temporary outputs
-outputs/
+/outputs/
 output_*.png
 output_*.jpg
-runs/
-logs/
+/runs/
+/logs/
 .ipynb_checkpoints/
 
 # Environments
