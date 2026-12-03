@@ -126,3 +126,24 @@ All 13 static `opset=12` ONNX graphs (`0.65 MB – 29.53 MB`) and exact `trtexec
 cd jetson_onnx_models
 bash run_jetson_trt_benchmark.sh
 ```
+
+---
+
+## Citation
+
+If you use this codebase, pretrained weights, ONNX models, or the stratified CWFID split (`split_stratified.json`) in your research, please cite this repository:
+
+```bibtex
+@misc{agustian2026fresnet,
+  title        = {{FRES-Net}: An efficient dilated factorized network with dual-gated fusion for crop--weed semantic segmentation},
+  author       = {Agustian, Indra and Ardiyanto, Igi and Wibirama, Sunu and Faurina, Ruvita},
+  year         = {2026},
+  howpublished = {\url{https://github.com/indraagustian/fresnet}},
+  note         = {Official PyTorch implementation, ONNX edge models, and reproducibility artifacts (manuscript under review)}
+}
+```
+
+## Acknowledgment
+
+The authors would like to thank the Indonesia Endowment Fund for Education (LPDP) for providing a doctoral scholarship to Indra Agustian through the Indonesian Education Scholarship scheme (Decree No. KEP.1241/LPDP/LPDP.3/2022).
+
