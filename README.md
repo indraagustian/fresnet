@@ -139,7 +139,7 @@ If you use this codebase, pretrained weights, ONNX models, or the stratified CWF
   author       = {Agustian, Indra and Ardiyanto, Igi and Wibirama, Sunu and Faurina, Ruvita},
   year         = {2026},
   howpublished = {\url{https://github.com/indraagustian/fresnet}},
-  note         = {Official PyTorch implementation, ONNX edge models, and reproducibility artifacts (manuscript under review)}
+  note         = {Official PyTorch implementation, ONNX edge models, and reproducibility artifacts (manuscript on progress)}
 }
 ```
 
