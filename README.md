@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776ab.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 
 **Official PyTorch Implementation, Pretrained Weights, ONNX Edge Models, and Reproducibility Notebooks for:**  
-> **"FRES-Net: An efficient dilated factorized network with dual-gated fusion for crop–weed semantic segmentation"**  
+> **"FRES-Net: A fast residual efficient segmentation network with dilated factorized blocks and dual-gated fusion for crop–weed segmentation"**  
 > *Indra Agustian<sup>a,b</sup>, Igi Ardiyanto<sup>a</sup>, Sunu Wibirama<sup>a,\*</sup>, and Ruvita Faurina<sup>c</sup>*  
 > <sup>a</sup>*Universitas Gadjah Mada, Yogyakarta, Indonesia* | <sup>b,c</sup>*Universitas Bengkulu, Bengkulu, Indonesia*  
 > *Corresponding author: `sunu@ugm.ac.id`*
