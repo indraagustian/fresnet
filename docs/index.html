@@ -554,11 +554,11 @@
       <h1>
         FRES-Net Live Demo
         <span class="badge">100% Client-Side ONNX</span>
-        <span class="badge">16 Models · 512×512</span>
+        <span class="badge">6 Trained FRES-Net Models · 512×512</span>
       </h1>
       <p>
         Interactive crop–weed semantic segmentation powered by ONNX Runtime Web (WebGPU / WebAssembly).
-        Run FRES-Net (Micro / Standard / Wide) and 10 external SOTA baselines directly in your browser with zero server upload.
+        Run trained FRES-Net width tiers (Micro / Standard / Wide) for both CWFID and PhenoBench directly in your browser with zero server upload.
       </p>
     </div>
     <div class="header-links">
@@ -580,8 +580,8 @@
       <label class="ctrl">
         Benchmark Track
         <select id="trackSelect">
-          <option value="cwfid">CWFID (Close-Range · 13 Models)</option>
-          <option value="phenobench">PhenoBench (UAV · 3 FRES-Net Tiers)</option>
+          <option value="cwfid">CWFID (Close-Range · 3 Trained Tiers)</option>
+          <option value="phenobench">PhenoBench (UAV · 3 Trained Tiers)</option>
         </select>
       </label>
 
@@ -785,26 +785,17 @@
   const RAW_BASE = IS_LOCAL ? '..' : 'https://raw.githubusercontent.com/indraagustian/fresnet/main';
 
   // Verified paper metrics (from main.tex Tables 10, 11, 14 & Supplementary Table S8, S11)
+  // CWFID checkpoints use ImageNet mean/std normalization; PhenoBench checkpoints use [0,1] RGB normalization
   const MODELS = {
     cwfid: [
-      { id: 'FRESNet_Std_w100', group: 'FRES-Net Family (Proposed)', name: 'FRES-Net Standard (w=1.00)', file: 'jetson_onnx_models/FRESNet_Std_w100.onnx', mb: 2.13, params: '0.554M', gflops: '10.88 GFLOPs', miou: '78.65%', pdr: '7.23', l4: '211.06 FPS', jetson: '12.67 FPS', energy: '302.2 mJ/f' },
-      { id: 'FRESNet_Micro_w033', group: 'FRES-Net Family (Proposed)', name: 'FRES-Net Micro (w=0.33)', file: 'jetson_onnx_models/FRESNet_Micro_w033.onnx', mb: 0.70, params: '0.178M', gflops: '6.52 GFLOPs', miou: '73.17%', pdr: '11.22', l4: '221.67 FPS', jetson: '18.58 FPS', energy: '199.6 mJ/f' },
-      { id: 'FRESNet_Wide_w300', group: 'FRES-Net Family (Proposed)', name: 'FRES-Net Wide (w=3.00)', file: 'jetson_onnx_models/FRESNet_Wide_w300.onnx', mb: 13.73, params: '3.598M', gflops: '38.96 GFLOPs', miou: '82.39%', pdr: '2.11', l4: '210.49 FPS', jetson: '4.38 FPS', energy: '886.1 mJ/f' },
-      { id: 'Fast_SCNN', group: 'External SOTA Baselines', name: 'Fast-SCNN', file: 'jetson_onnx_models/Fast_SCNN.onnx', mb: 4.30, params: '1.130M', gflops: '1.77 GFLOPs', miou: '75.41%', pdr: '42.60', l4: '172.77 FPS', jetson: '30.92 FPS', energy: '126.0 mJ/f' },
-      { id: 'EfficientViT_B0', group: 'External SOTA Baselines', name: 'EfficientViT-B0', file: 'jetson_onnx_models/EfficientViT_B0.onnx', mb: 1.57, params: '0.405M', gflops: '3.99 GFLOPs', miou: '77.56%', pdr: '19.44', l4: '165.81 FPS', jetson: '22.89 FPS', energy: '184.0 mJ/f' },
-      { id: 'HybridCNNTrans', group: 'External SOTA Baselines', name: 'HybridCNNTrans', file: 'jetson_onnx_models/HybridCNNTrans.onnx', mb: 0.65, params: '0.137M', gflops: '13.50 GFLOPs', miou: '77.44%', pdr: '5.74', l4: '91.43 FPS', jetson: '6.68 FPS', energy: '546.3 mJ/f' },
-      { id: 'TopFormer_T', group: 'External SOTA Baselines', name: 'TopFormer-T', file: 'jetson_onnx_models/TopFormer_T.onnx', mb: 6.18, params: '1.622M', gflops: '3.73 GFLOPs', miou: '76.21%', pdr: '20.43', l4: '113.23 FPS', jetson: '24.71 FPS', energy: '164.2 mJ/f' },
-      { id: 'ERFNet', group: 'External SOTA Baselines', name: 'ERFNet', file: 'jetson_onnx_models/ERFNet.onnx', mb: 7.89, params: '2.063M', gflops: '29.52 GFLOPs', miou: '81.31%', pdr: '2.75', l4: '103.15 FPS', jetson: '6.74 FPS', energy: '572.8 mJ/f' },
-      { id: 'BiSeNetV2', group: 'External SOTA Baselines', name: 'BiSeNetV2', file: 'jetson_onnx_models/BiSeNetV2.onnx', mb: 11.98, params: '3.342M', gflops: '98.77 GFLOPs', miou: '77.84%', pdr: '0.79', l4: '144.21 FPS', jetson: '9.44 FPS', energy: '436.4 mJ/f' },
-      { id: 'MFRWF_CWF', group: 'External SOTA Baselines', name: 'MFRWF-CWF', file: 'jetson_onnx_models/MFRWF_CWF.onnx', mb: 5.94, params: '1.650M', gflops: '203.60 GFLOPs', miou: '85.17%', pdr: '0.42', l4: '70.70 FPS', jetson: '1.74 FPS', energy: '2,220.9 mJ/f' },
-      { id: 'SegFormer_B0', group: 'External SOTA Baselines', name: 'SegFormer-B0', file: 'jetson_onnx_models/SegFormer_B0.onnx', mb: 14.28, params: '3.715M', gflops: '54.18 GFLOPs', miou: '74.33%', pdr: '1.37', l4: '92.90 FPS', jetson: 'TRT SegFault', energy: '—' },
-      { id: 'SegNeXt_T', group: 'External SOTA Baselines', name: 'SegNeXt-T', file: 'jetson_onnx_models/SegNeXt_T.onnx', mb: 16.29, params: '4.224M', gflops: '47.86 GFLOPs', miou: '78.70%', pdr: '1.64', l4: '69.76 FPS', jetson: '2.65 FPS', energy: '1,476.9 mJ/f' },
-      { id: 'PIDNet_S', group: 'External SOTA Baselines', name: 'PIDNet-S', file: 'jetson_onnx_models/PIDNet_S.onnx', mb: 29.53, params: '7.747M', gflops: '51.45 GFLOPs', miou: '79.05%', pdr: '1.54', l4: '93.84 FPS', jetson: '18.72 FPS', energy: '223.2 mJ/f' }
+      { id: 'FRESNet_CWFID_Std', group: 'CWFID Trained FRES-Net (EMA)', name: 'FRES-Net Standard (w=1.00)', file: 'cwfid_onnx_models/FRESNet_CWFID_Std_w100.onnx', norm: 'imagenet', mb: 2.12, params: '0.554M', gflops: '10.88 GFLOPs', miou: '78.65%', pdr: '7.23', l4: '211.06 FPS', jetson: '12.67 FPS', energy: '302.2 mJ/f' },
+      { id: 'FRESNet_CWFID_Micro', group: 'CWFID Trained FRES-Net (EMA)', name: 'FRES-Net Micro (w=0.33)', file: 'cwfid_onnx_models/FRESNet_CWFID_Micro_w033.onnx', norm: 'imagenet', mb: 0.69, params: '0.178M', gflops: '6.52 GFLOPs', miou: '73.17%', pdr: '11.22', l4: '221.67 FPS', jetson: '18.58 FPS', energy: '199.6 mJ/f' },
+      { id: 'FRESNet_CWFID_Wide', group: 'CWFID Trained FRES-Net (EMA)', name: 'FRES-Net Wide (w=3.00)', file: 'cwfid_onnx_models/FRESNet_CWFID_Wide_w300.onnx', norm: 'imagenet', mb: 13.72, params: '3.598M', gflops: '38.96 GFLOPs', miou: '82.39%', pdr: '2.11', l4: '210.49 FPS', jetson: '4.38 FPS', energy: '886.1 mJ/f' }
     ],
     phenobench: [
-      { id: 'FRESNet_PB_Std', group: 'PhenoBench Official Blind-Test Verified', name: 'FRES-Net Standard (w=1.00)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Std_w100.onnx', mb: 2.12, params: '0.554M', gflops: '10.88 GFLOPs', miou: '84.41% Blind (86.62% Val)', pdr: '7.76', l4: '211.06 FPS', jetson: '12.67 FPS', energy: '302.2 mJ/f' },
-      { id: 'FRESNet_PB_Micro', group: 'PhenoBench Official Blind-Test Verified', name: 'FRES-Net Micro (w=0.33)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Micro_w033.onnx', mb: 0.69, params: '0.178M', gflops: '6.52 GFLOPs', miou: '80.45% Blind (82.91% Val)', pdr: '12.34', l4: '221.67 FPS', jetson: '18.58 FPS', energy: '199.6 mJ/f' },
-      { id: 'FRESNet_PB_Wide', group: 'PhenoBench Official Blind-Test Verified', name: 'FRES-Net Wide (w=3.00)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Wide_w300.onnx', mb: 13.72, params: '3.598M', gflops: '38.96 GFLOPs', miou: '84.70% Blind (82.90% 2021)', pdr: '2.17', l4: '210.49 FPS', jetson: '4.38 FPS', energy: '886.1 mJ/f' }
+      { id: 'FRESNet_PB_Std', group: 'PhenoBench Trained FRES-Net (Blind-Test Verified)', name: 'FRES-Net Standard (w=1.00)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Std_w100.onnx', norm: 'zero_one', mb: 2.12, params: '0.554M', gflops: '10.88 GFLOPs', miou: '84.41% Blind (86.62% Val)', pdr: '7.76', l4: '211.06 FPS', jetson: '12.67 FPS', energy: '302.2 mJ/f' },
+      { id: 'FRESNet_PB_Micro', group: 'PhenoBench Trained FRES-Net (Blind-Test Verified)', name: 'FRES-Net Micro (w=0.33)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Micro_w033.onnx', norm: 'zero_one', mb: 0.69, params: '0.178M', gflops: '6.52 GFLOPs', miou: '80.45% Blind (82.91% Val)', pdr: '12.34', l4: '221.67 FPS', jetson: '18.58 FPS', energy: '199.6 mJ/f' },
+      { id: 'FRESNet_PB_Wide', group: 'PhenoBench Trained FRES-Net (Blind-Test Verified)', name: 'FRES-Net Wide (w=3.00)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Wide_w300.onnx', norm: 'zero_one', mb: 13.72, params: '3.598M', gflops: '38.96 GFLOPs', miou: '84.70% Blind (82.90% 2021)', pdr: '2.17', l4: '210.49 FPS', jetson: '4.38 FPS', energy: '886.1 mJ/f' }
     ]
   };
 
@@ -900,7 +891,7 @@
   function onTrackChange() {
     const list = MODELS[trackSelect.value];
     populateSelect(modelASelect, list, 0);
-    populateSelect(modelBSelect, list, Math.min(3, list.length - 1));
+    populateSelect(modelBSelect, list, Math.min(1, list.length - 1));
     updateSpecCard(getModel(modelASelect));
   }
 
@@ -924,15 +915,24 @@
     });
   }
 
-  function buildInputTensor() {
+  function buildInputTensor(normMode = 'imagenet') {
     const imgData = ctxInput.getImageData(0, 0, SIZE, SIZE).data;
     const floatData = new Float32Array(3 * SIZE * SIZE);
     const area = SIZE * SIZE;
-    for (let i = 0; i < area; i++) {
-      const p = i * 4;
-      floatData[i]            = (imgData[p]     / 255.0 - MEAN[0]) / STD[0];
-      floatData[area + i]     = (imgData[p + 1] / 255.0 - MEAN[1]) / STD[1];
-      floatData[2 * area + i] = (imgData[p + 2] / 255.0 - MEAN[2]) / STD[2];
+    if (normMode === 'zero_one') {
+      for (let i = 0; i < area; i++) {
+        const p = i * 4;
+        floatData[i]            = imgData[p]     / 255.0;
+        floatData[area + i]     = imgData[p + 1] / 255.0;
+        floatData[2 * area + i] = imgData[p + 2] / 255.0;
+      }
+    } else {
+      for (let i = 0; i < area; i++) {
+        const p = i * 4;
+        floatData[i]            = (imgData[p]     / 255.0 - MEAN[0]) / STD[0];
+        floatData[area + i]     = (imgData[p + 1] / 255.0 - MEAN[1]) / STD[1];
+        floatData[2 * area + i] = (imgData[p + 2] / 255.0 - MEAN[2]) / STD[2];
+      }
     }
     return new ort.Tensor('float32', floatData, [1, 3, SIZE, SIZE]);
   }
@@ -1097,13 +1097,13 @@
     if (!currentImg) return;
     runBtn.disabled = true;
     try {
-      const tensor = buildInputTensor();
       const mA = getModel(modelASelect);
+      const tensorA = buildInputTensor(mA.norm);
       updateSpecCard(mA);
 
       if (mode === 'single') {
         setStatus(`Running ${mA.name}...`, 'busy');
-        const resA = await inferMask(mA, tensor);
+        const resA = await inferMask(mA, tensorA);
         lastMaskA = resA.mask;
         document.getElementById('lblRightPane').textContent = mA.name;
         document.getElementById('kpiLatency').textContent = `${resA.ms.toFixed(1)} ms`;
@@ -1114,10 +1114,11 @@
         setStatus(`Done — ${mA.name} finished in ${resA.ms.toFixed(1)} ms (${activeProvider}).`, 'ok');
       } else {
         const mB = getModel(modelBSelect);
+        const tensorB = mB.norm === mA.norm ? tensorA : buildInputTensor(mB.norm);
         setStatus(`Running Model A (${mA.name})...`, 'busy');
-        const resA = await inferMask(mA, tensor);
+        const resA = await inferMask(mA, tensorA);
         setStatus(`Running Model B (${mB.name})...`, 'busy');
-        const resB = await inferMask(mB, tensor);
+        const resB = await inferMask(mB, tensorB);
         lastMaskA = resA.mask;
         lastMaskB = resB.mask;
 

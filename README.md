@@ -86,9 +86,10 @@ fresnet/
 │   ├── 06_CWFID_6ModernSOTA_FromScratch_L4.ipynb
 │   └── 07_Export_14Models_ONNX_for_JetsonNano.ipynb
 ├── pretrained_weights/                      # Verified CWFID (last_ema) & PhenoBench (best_val) .pth checkpoints
-├── jetson_onnx_models/                      # All 13 static opset=12 CWFID ONNX models + trtexec 5W logs & scripts
-├── phenobench_onnx_models/                  # Static opset=12 PhenoBench ONNX models (Micro, Standard, Wide)
-├── docs/                                    # Interactive GitHub Pages ONNX Runtime Web live demo (16 models)
+├── jetson_onnx_models/                      # 13 static opset=12 Jetson TensorRT 5W latency-profiling graphs & logs
+├── cwfid_onnx_models/                       # Trained opset=12 CWFID FRES-Net ONNX models (Micro, Standard, Wide)
+├── phenobench_onnx_models/                  # Trained opset=12 PhenoBench FRES-Net ONNX models (Micro, Standard, Wide)
+├── docs/                                    # Interactive GitHub Pages ONNX Runtime Web live demo (6 trained models)
 ├── benchmark_results/
 │   ├── cwfid_14models/                      # 14-model cross-hardware master CSV & 10-module M01–M10 CSVs
 │   └── phenobench_codabench_submission_1957/ # Official CodaBench blind-test logs & scores.txt
