@@ -2,7 +2,7 @@
 
 This directory contains the verified PyTorch weights (`.pth`) for the **FRES-Net** parametric width-scaling family evaluated in:
 
-> **"FRES-Net: An efficient dilated factorized network with dual-gated fusion for crop–weed semantic segmentation"**  
+> **"FRES-Net: A fast residual efficient segmentation network with dilated factorized blocks and dual-gated fusion for crop–weed segmentation"**  
 > *Indra Agustian, Igi Ardiyanto, Sunu Wibirama\*, and Ruvita Faurina*
 
 All checkpoints use the detached inference graph (`PCL` branch removed at inference) at canonical `512 × 512` resolution (`THOP`: `GFLOPs = 2 × MACs`).

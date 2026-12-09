@@ -3,6 +3,7 @@
 # FRES-Net: Fast Residual Efficient Segmentation Network
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg?style=flat&logo=pytorch)](https://pytorch.org/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0f766e.svg?style=flat&logo=onnx)](https://indraagustian.github.io/fresnet/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776ab.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 
@@ -85,7 +86,9 @@ fresnet/
 │   ├── 06_CWFID_6ModernSOTA_FromScratch_L4.ipynb
 │   └── 07_Export_14Models_ONNX_for_JetsonNano.ipynb
 ├── pretrained_weights/                      # Verified CWFID (last_ema) & PhenoBench (best_val) .pth checkpoints
-├── jetson_onnx_models/                      # All 13 static opset=12 ONNX models + trtexec 5W logs & scripts
+├── jetson_onnx_models/                      # All 13 static opset=12 CWFID ONNX models + trtexec 5W logs & scripts
+├── phenobench_onnx_models/                  # Static opset=12 PhenoBench ONNX models (Micro, Standard, Wide)
+├── docs/                                    # Interactive GitHub Pages ONNX Runtime Web live demo (16 models)
 ├── benchmark_results/
 │   ├── cwfid_14models/                      # 14-model cross-hardware master CSV & 10-module M01–M10 CSVs
 │   └── phenobench_codabench_submission_1957/ # Official CodaBench blind-test logs & scores.txt

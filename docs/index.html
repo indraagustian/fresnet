@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRES-Net Live Interactive Demo — Crop–Weed Semantic Segmentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --crop: #16a34a;
+      --weed: #dc2626;
+      --soil: #64748b;
+      --diff: #f59e0b;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    code, .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #f8fafc;
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.2);
+      color: #99f6e4;
+      border: 1px solid rgba(153, 246, 228, 0.3);
+    }
+    .brand p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+      max-width: 780px;
+    }
+    .header-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: background 0.15s;
+    }
+    .btn-link:hover { background: rgba(255,255,255,0.2); }
+
+    /* Main Layout */
+    main {
+      max-width: 1360px;
+      margin: 20px auto 40px;
+      padding: 0 20px;
+    }
+
+    /* Mode Tabs & Controls Bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    label.ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      min-width: 220px;
+      cursor: pointer;
+    }
+    select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 0.15s, transform 0.1s;
+      margin-top: 14px;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(310px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Upload & Samples */
+    .input-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dropzone {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .samples {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .samples span {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .sample-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px 4px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sample-chip img {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+    .sample-chip:hover, .sample-chip.active {
+      border-color: var(--accent);
+      background: #f0fdfa;
+      color: var(--accent);
+    }
+
+    /* Status & Progress */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      background: #10b981;
+    }
+    .status-dot.busy { background: #f59e0b; animation: pulse 1s infinite; }
+    .status-dot.err { background: #ef4444; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .progress-wrap {
+      width: 140px;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s;
+    }
+
+    /* Single Split Viewer */
+    .split-stage {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      user-select: none;
+      touch-action: none;
+    }
+    .split-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #overlayWrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+    .split-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(0,0,0,0.6);
+      cursor: ew-resize;
+      z-index: 5;
+    }
+    .split-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .stage-label {
+      position: absolute;
+      top: 10px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .stage-label.left { left: 10px; }
+    .stage-label.right { right: 10px; }
+
+    /* Arena Grid */
+    .arena-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .arena-grid { grid-template-columns: 1fr; }
+    }
+    .arena-pane {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .arena-pane-hdr {
+      background: var(--surface-2);
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .arena-pane canvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+    }
+
+    /* Visual Controls under canvas */
+    .viz-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .slider-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .pill-group {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* Telemetry & Metrics Panel */
+    .side-stack { display: flex; flex-direction: column; gap: 14px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .kpi .k-lbl { font-size: 0.7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .kpi .k-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; color: var(--text); }
+    .kpi .k-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .comp-row { margin-bottom: 10px; }
+    .comp-hdr {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .comp-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .comp-bar { height: 100%; border-radius: 999px; transition: width 0.25s; }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .spec-table td {
+      padding: 6px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table td:first-child { color: var(--muted); }
+    .spec-table td:last-child { text-align: right; font-weight: 600; }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 18px 20px 30px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>
+        FRES-Net Live Demo
+        <span class="badge">100% Client-Side ONNX</span>
+        <span class="badge">16 Models · 512×512</span>
+      </h1>
+      <p>
+        Interactive crop–weed semantic segmentation powered by ONNX Runtime Web (WebGPU / WebAssembly).
+        Run FRES-Net (Micro / Standard / Wide) and 10 external SOTA baselines directly in your browser with zero server upload.
+      </p>
+    </div>
+    <div class="header-links">
+      <a class="btn-link" href="https://github.com/indraagustian/fresnet" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn-link" href="https://github.com/indraagustian/fresnet/tree/main/jetson_onnx_models" target="_blank" rel="noopener">ONNX Weights</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Toolbar -->
+  <section class="toolbar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabSingle" type="button">Single Model Test</button>
+      <button class="tab-btn" id="tabArena" type="button">Side-by-Side Arena (A vs B)</button>
+    </div>
+
+    <div class="controls-group">
+      <label class="ctrl">
+        Benchmark Track
+        <select id="trackSelect">
+          <option value="cwfid">CWFID (Close-Range · 13 Models)</option>
+          <option value="phenobench">PhenoBench (UAV · 3 FRES-Net Tiers)</option>
+        </select>
+      </label>
+
+      <label class="ctrl" id="wrapModelA">
+        <span id="lblModelA">Model</span>
+        <select id="modelASelect"></select>
+      </label>
+
+      <label class="ctrl hidden" id="wrapModelB">
+        Model B (Comparator)
+        <select id="modelBSelect"></select>
+      </label>
+
+      <button class="btn-primary" id="runBtn" type="button">Run Inference</button>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <section class="workspace">
+    <!-- Left: Interactive Canvas Card -->
+    <div class="card">
+      <div class="input-strip">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <span>Upload Field Image (JPG/PNG) or drag &amp; drop</span>
+        </label>
+
+        <div class="samples" id="sampleGallery">
+          <span>CWFID Held-Out Samples:</span>
+          <button type="button" class="sample-chip active" data-src="samples/cwfid_025.jpg">
+            <img src="samples/cwfid_025.jpg" alt="CWFID #025" /> #025
+          </button>
+          <button type="button" class="sample-chip" data-src="samples/cwfid_004.jpg">
+            <img src="samples/cwfid_004.jpg" alt="CWFID #004" /> #004
+          </button>
+          <button type="button" class="sample-chip" data-src="samples/cwfid_050.jpg">
+            <img src="samples/cwfid_050.jpg" alt="CWFID #050" /> #050
+          </button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div>
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Ready — click "Run Inference" or pick a sample image.</span>
+        </div>
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Single Mode Split Stage -->
+      <div id="singleView">
+        <div class="split-stage" id="splitStage">
+          <canvas id="canvasInput" width="512" height="512"></canvas>
+          <div id="overlayWrap">
+            <canvas id="canvasOverlay" width="512" height="512"></canvas>
+          </div>
+          <div class="split-handle" id="splitHandle">
+            <div class="split-knob">↔</div>
+          </div>
+          <div class="stage-label left">Input RGB (512×512)</div>
+          <div class="stage-label right" id="lblRightPane">Prediction Overlay</div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Arena Stage -->
+      <div id="arenaView" class="hidden">
+        <div class="arena-grid">
+          <div class="arena-pane">
+            <div class="arena-pane-hdr">
+              <span id="arenaNameA">Model A</span>
+              <span class="mono" id="arenaMsA">— ms</span>
+            </div>
+            <canvas id="canvasArenaA" width="512" height="512"></canvas>
+          </div>
+          <div class="arena-pane">
+            <div class="arena-pane-hdr">
+              <span id="arenaNameB">Model B</span>
+              <span class="mono" id="arenaMsB">— ms</span>
+            </div>
+            <canvas id="canvasArenaB" width="512" height="512"></canvas>
+          </div>
+          <div class="arena-pane">
+            <div class="arena-pane-hdr">
+              <span>Disagreement Map</span>
+              <span class="mono" id="arenaDiffPct">—%</span>
+            </div>
+            <canvas id="canvasArenaDiff" width="512" height="512"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualization Controls -->
+      <div class="viz-bar">
+        <div class="slider-inline">
+          Opacity
+          <input type="range" id="opacitySlider" min="0" max="100" value="65" />
+          <span class="mono" id="opacityVal">65%</span>
+        </div>
+
+        <div class="pill-group" id="viewFilterGroup">
+          <button type="button" class="pill-btn active" data-filter="all">All Classes</button>
+          <button type="button" class="pill-btn" data-filter="crop">Crop Only</button>
+          <button type="button" class="pill-btn" data-filter="weed">Weed Only</button>
+          <button type="button" class="pill-btn" data-filter="mask">Raw Mask</button>
+        </div>
+
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-secondary" id="btnDlOverlay">Download Overlay</button>
+          <button type="button" class="btn-secondary" id="btnDlMask">Download Mask</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#16a34a;"></span> Class 1: Crop</span>
+        <span class="legend-item"><span class="swatch" style="background:#dc2626;"></span> Class 2: Weed</span>
+        <span class="legend-item"><span class="swatch" style="background:#334155;"></span> Class 0: Soil / Background</span>
+        <span class="legend-item"><span class="swatch" style="background:#f59e0b;"></span> Arena Disagreement (A ≠ B)</span>
+      </div>
+    </div>
+
+    <!-- Right: Live Telemetry & Verified Paper Benchmarks -->
+    <aside class="side-stack">
+      <div class="card">
+        <div class="card-title">
+          <span>Client-Side Live Telemetry</span>
+          <span class="mono" style="font-size:0.74rem; color:var(--accent);" id="providerBadge">Detecting...</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-lbl">Browser Latency</div>
+            <div class="k-val mono" id="kpiLatency">— ms</div>
+            <div class="k-sub" id="kpiFps">Estimated FPS: —</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Model ONNX Size</div>
+            <div class="k-val mono" id="kpiSize">— MB</div>
+            <div class="k-sub" id="kpiCache">Not loaded yet</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Predicted Canopy Composition</span>
+          <span class="mono" style="font-size:0.74rem; color:var(--muted);">512×512 px</span>
+        </div>
+        <div class="comp-row">
+          <div class="comp-hdr">
+            <span style="color:var(--crop);">Crop (Class 1)</span>
+            <span class="mono" id="pctCrop">0.00%</span>
+          </div>
+          <div class="comp-track"><div class="comp-bar" id="barCrop" style="width:0%; background:var(--crop);"></div></div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-hdr">
+            <span style="color:var(--weed);">Weed (Class 2)</span>
+            <span class="mono" id="pctWeed">0.00%</span>
+          </div>
+          <div class="comp-track"><div class="comp-bar" id="barWeed" style="width:0%; background:var(--weed);"></div></div>
+        </div>
+        <div class="comp-row" style="margin-bottom:0;">
+          <div class="comp-hdr">
+            <span style="color:var(--soil);">Soil / Background (Class 0)</span>
+            <span class="mono" id="pctSoil">0.00%</span>
+          </div>
+          <div class="comp-track"><div class="comp-bar" id="barSoil" style="width:0%; background:var(--soil);"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Verified Paper Benchmark</span>
+          <span class="mono" style="font-size:0.72rem; color:var(--muted);" id="specTrackBadge">CWFID</span>
+        </div>
+        <table class="spec-table">
+          <tr><td>Architecture</td><td id="specName">—</td></tr>
+          <tr><td>Inference Params</td><td class="mono" id="specParams">—</td></tr>
+          <tr><td>Compute (512²)</td><td class="mono" id="specGflops">—</td></tr>
+          <tr><td id="specMiouLbl">Test mIoU</td><td class="mono" id="specMiou">—</td></tr>
+          <tr><td>Performance Density (PDR)</td><td class="mono" id="specPdr">—</td></tr>
+          <tr><td>NVIDIA L4 (FP32, bs=1)</td><td class="mono" id="specL4">—</td></tr>
+          <tr><td>Jetson Nano 5W (TRT FP16)</td><td class="mono" id="specJetson">—</td></tr>
+          <tr><td>Jetson Active Energy</td><td class="mono" id="specEnergy">—</td></tr>
+        </table>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <strong>FRES-Net:</strong> A fast residual efficient segmentation network with dilated factorized blocks and dual-gated fusion for crop–weed segmentation ·
+  Agustian, Ardiyanto, Wibirama*, &amp; Faurina ·
+  <a href="https://github.com/indraagustian/fresnet" target="_blank" rel="noopener">github.com/indraagustian/fresnet</a>
+</footer>
+
+<script>
+  // Base URL resolver: loads local ONNX when served via localhost, or raw.githubusercontent.com on GitHub Pages
+  const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const RAW_BASE = IS_LOCAL ? '..' : 'https://raw.githubusercontent.com/indraagustian/fresnet/main';
+
+  // Verified paper metrics (from main.tex Tables 10, 11, 14 & Supplementary Table S8, S11)
+  const MODELS = {
+    cwfid: [
+      { id: 'FRESNet_Std_w100', group: 'FRES-Net Family (Proposed)', name: 'FRES-Net Standard (w=1.00)', file: 'jetson_onnx_models/FRESNet_Std_w100.onnx', mb: 2.13, params: '0.554M', gflops: '10.88 GFLOPs', miou: '78.65%', pdr: '7.23', l4: '211.06 FPS', jetson: '12.67 FPS', energy: '302.2 mJ/f' },
+      { id: 'FRESNet_Micro_w033', group: 'FRES-Net Family (Proposed)', name: 'FRES-Net Micro (w=0.33)', file: 'jetson_onnx_models/FRESNet_Micro_w033.onnx', mb: 0.70, params: '0.178M', gflops: '6.52 GFLOPs', miou: '73.17%', pdr: '11.22', l4: '221.67 FPS', jetson: '18.58 FPS', energy: '199.6 mJ/f' },
+      { id: 'FRESNet_Wide_w300', group: 'FRES-Net Family (Proposed)', name: 'FRES-Net Wide (w=3.00)', file: 'jetson_onnx_models/FRESNet_Wide_w300.onnx', mb: 13.73, params: '3.598M', gflops: '38.96 GFLOPs', miou: '82.39%', pdr: '2.11', l4: '210.49 FPS', jetson: '4.38 FPS', energy: '886.1 mJ/f' },
+      { id: 'Fast_SCNN', group: 'External SOTA Baselines', name: 'Fast-SCNN', file: 'jetson_onnx_models/Fast_SCNN.onnx', mb: 4.30, params: '1.130M', gflops: '1.77 GFLOPs', miou: '75.41%', pdr: '42.60', l4: '172.77 FPS', jetson: '30.92 FPS', energy: '126.0 mJ/f' },
+      { id: 'EfficientViT_B0', group: 'External SOTA Baselines', name: 'EfficientViT-B0', file: 'jetson_onnx_models/EfficientViT_B0.onnx', mb: 1.57, params: '0.405M', gflops: '3.99 GFLOPs', miou: '77.56%', pdr: '19.44', l4: '165.81 FPS', jetson: '22.89 FPS', energy: '184.0 mJ/f' },
+      { id: 'HybridCNNTrans', group: 'External SOTA Baselines', name: 'HybridCNNTrans', file: 'jetson_onnx_models/HybridCNNTrans.onnx', mb: 0.65, params: '0.137M', gflops: '13.50 GFLOPs', miou: '77.44%', pdr: '5.74', l4: '91.43 FPS', jetson: '6.68 FPS', energy: '546.3 mJ/f' },
+      { id: 'TopFormer_T', group: 'External SOTA Baselines', name: 'TopFormer-T', file: 'jetson_onnx_models/TopFormer_T.onnx', mb: 6.18, params: '1.622M', gflops: '3.73 GFLOPs', miou: '76.21%', pdr: '20.43', l4: '113.23 FPS', jetson: '24.71 FPS', energy: '164.2 mJ/f' },
+      { id: 'ERFNet', group: 'External SOTA Baselines', name: 'ERFNet', file: 'jetson_onnx_models/ERFNet.onnx', mb: 7.89, params: '2.063M', gflops: '29.52 GFLOPs', miou: '81.31%', pdr: '2.75', l4: '103.15 FPS', jetson: '6.74 FPS', energy: '572.8 mJ/f' },
+      { id: 'BiSeNetV2', group: 'External SOTA Baselines', name: 'BiSeNetV2', file: 'jetson_onnx_models/BiSeNetV2.onnx', mb: 11.98, params: '3.342M', gflops: '98.77 GFLOPs', miou: '77.84%', pdr: '0.79', l4: '144.21 FPS', jetson: '9.44 FPS', energy: '436.4 mJ/f' },
+      { id: 'MFRWF_CWF', group: 'External SOTA Baselines', name: 'MFRWF-CWF', file: 'jetson_onnx_models/MFRWF_CWF.onnx', mb: 5.94, params: '1.650M', gflops: '203.60 GFLOPs', miou: '85.17%', pdr: '0.42', l4: '70.70 FPS', jetson: '1.74 FPS', energy: '2,220.9 mJ/f' },
+      { id: 'SegFormer_B0', group: 'External SOTA Baselines', name: 'SegFormer-B0', file: 'jetson_onnx_models/SegFormer_B0.onnx', mb: 14.28, params: '3.715M', gflops: '54.18 GFLOPs', miou: '74.33%', pdr: '1.37', l4: '92.90 FPS', jetson: 'TRT SegFault', energy: '—' },
+      { id: 'SegNeXt_T', group: 'External SOTA Baselines', name: 'SegNeXt-T', file: 'jetson_onnx_models/SegNeXt_T.onnx', mb: 16.29, params: '4.224M', gflops: '47.86 GFLOPs', miou: '78.70%', pdr: '1.64', l4: '69.76 FPS', jetson: '2.65 FPS', energy: '1,476.9 mJ/f' },
+      { id: 'PIDNet_S', group: 'External SOTA Baselines', name: 'PIDNet-S', file: 'jetson_onnx_models/PIDNet_S.onnx', mb: 29.53, params: '7.747M', gflops: '51.45 GFLOPs', miou: '79.05%', pdr: '1.54', l4: '93.84 FPS', jetson: '18.72 FPS', energy: '223.2 mJ/f' }
+    ],
+    phenobench: [
+      { id: 'FRESNet_PB_Std', group: 'PhenoBench Official Blind-Test Verified', name: 'FRES-Net Standard (w=1.00)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Std_w100.onnx', mb: 2.12, params: '0.554M', gflops: '10.88 GFLOPs', miou: '84.41% Blind (86.62% Val)', pdr: '7.76', l4: '211.06 FPS', jetson: '12.67 FPS', energy: '302.2 mJ/f' },
+      { id: 'FRESNet_PB_Micro', group: 'PhenoBench Official Blind-Test Verified', name: 'FRES-Net Micro (w=0.33)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Micro_w033.onnx', mb: 0.69, params: '0.178M', gflops: '6.52 GFLOPs', miou: '80.45% Blind (82.91% Val)', pdr: '12.34', l4: '221.67 FPS', jetson: '18.58 FPS', energy: '199.6 mJ/f' },
+      { id: 'FRESNet_PB_Wide', group: 'PhenoBench Official Blind-Test Verified', name: 'FRES-Net Wide (w=3.00)', file: 'phenobench_onnx_models/FRESNet_PhenoBench_Wide_w300.onnx', mb: 13.72, params: '3.598M', gflops: '38.96 GFLOPs', miou: '84.70% Blind (82.90% 2021)', pdr: '2.17', l4: '210.49 FPS', jetson: '4.38 FPS', energy: '886.1 mJ/f' }
+    ]
+  };
+
+  // Exact ImageNet normalization matching datasets/cwfid_dataset.py & phenobench_dataset.py
+  const MEAN = [0.485, 0.456, 0.406];
+  const STD  = [0.229, 0.224, 0.225];
+  const SIZE = 512;
+
+  let mode = 'single'; // 'single' | 'arena'
+  let activeFilter = 'all'; // 'all' | 'crop' | 'weed' | 'mask'
+  let currentImg = null;
+  let lastMaskA = null;
+  let lastMaskB = null;
+  let activeProvider = 'wasm';
+  const sessionCache = new Map();
+
+  // DOM refs
+  const trackSelect = document.getElementById('trackSelect');
+  const modelASelect = document.getElementById('modelASelect');
+  const modelBSelect = document.getElementById('modelBSelect');
+  const wrapModelB = document.getElementById('wrapModelB');
+  const lblModelA = document.getElementById('lblModelA');
+  const runBtn = document.getElementById('runBtn');
+  const statusDot = document.getElementById('statusDot');
+  const statusText = document.getElementById('statusText');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressFill = document.getElementById('progressFill');
+  const providerBadge = document.getElementById('providerBadge');
+
+  const canvasInput = document.getElementById('canvasInput');
+  const ctxInput = canvasInput.getContext('2d', { willReadFrequently: true });
+  const canvasOverlay = document.getElementById('canvasOverlay');
+  const ctxOverlay = canvasOverlay.getContext('2d');
+  const overlayWrap = document.getElementById('overlayWrap');
+  const splitHandle = document.getElementById('splitHandle');
+  const splitStage = document.getElementById('splitStage');
+
+  const canvasArenaA = document.getElementById('canvasArenaA');
+  const canvasArenaB = document.getElementById('canvasArenaB');
+  const canvasArenaDiff = document.getElementById('canvasArenaDiff');
+
+  const opacitySlider = document.getElementById('opacitySlider');
+  const opacityVal = document.getElementById('opacityVal');
+
+  // Configure ONNX Runtime Web
+  ort.env.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 2);
+  const hasWebGPU = typeof navigator !== 'undefined' && 'gpu' in navigator;
+  providerBadge.textContent = hasWebGPU ? 'WebGPU / WASM' : 'WASM (CPU)';
+
+  function setStatus(msg, state = 'ok') {
+    statusText.textContent = msg;
+    statusDot.className = 'status-dot' + (state === 'busy' ? ' busy' : state === 'err' ? ' err' : '');
+  }
+
+  function populateSelect(sel, list, defaultIdx = 0) {
+    sel.innerHTML = '';
+    const groups = {};
+    list.forEach((m, i) => {
+      if (!groups[m.group]) {
+        const og = document.createElement('optgroup');
+        og.label = m.group;
+        groups[m.group] = og;
+        sel.appendChild(og);
+      }
+      const opt = document.createElement('option');
+      opt.value = m.id;
+      opt.textContent = `${m.name} (${m.mb.toFixed(2)} MB)`;
+      if (i === defaultIdx) opt.selected = true;
+      groups[m.group].appendChild(opt);
+    });
+  }
+
+  function getModel(sel) {
+    const list = MODELS[trackSelect.value];
+    return list.find(m => m.id === sel.value) || list[0];
+  }
+
+  function updateSpecCard(m) {
+    document.getElementById('specTrackBadge').textContent = trackSelect.value.toUpperCase();
+    document.getElementById('specMiouLbl').textContent = trackSelect.value === 'cwfid' ? 'CWFID Test mIoU' : 'PhenoBench mIoU';
+    document.getElementById('specName').textContent = m.name;
+    document.getElementById('specParams').textContent = m.params;
+    document.getElementById('specGflops').textContent = m.gflops;
+    document.getElementById('specMiou').textContent = m.miou;
+    document.getElementById('specPdr').textContent = m.pdr;
+    document.getElementById('specL4').textContent = m.l4;
+    document.getElementById('specJetson').textContent = m.jetson;
+    document.getElementById('specEnergy').textContent = m.energy;
+    document.getElementById('kpiSize').textContent = `${m.mb.toFixed(2)} MB`;
+    document.getElementById('kpiCache').textContent = sessionCache.has(m.file) ? 'Cached in memory' : 'Will fetch on run';
+  }
+
+  function onTrackChange() {
+    const list = MODELS[trackSelect.value];
+    populateSelect(modelASelect, list, 0);
+    populateSelect(modelBSelect, list, Math.min(3, list.length - 1));
+    updateSpecCard(getModel(modelASelect));
+  }
+
+  // Image loading & preprocessing
+  function drawInputImage(img) {
+    currentImg = img;
+    ctxInput.clearRect(0, 0, SIZE, SIZE);
+    ctxInput.drawImage(img, 0, 0, SIZE, SIZE);
+    ctxOverlay.drawImage(img, 0, 0, SIZE, SIZE);
+    lastMaskA = null;
+    lastMaskB = null;
+  }
+
+  function loadImageFromURL(url) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => { drawInputImage(img); resolve(img); };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+
+  function buildInputTensor() {
+    const imgData = ctxInput.getImageData(0, 0, SIZE, SIZE).data;
+    const floatData = new Float32Array(3 * SIZE * SIZE);
+    const area = SIZE * SIZE;
+    for (let i = 0; i < area; i++) {
+      const p = i * 4;
+      floatData[i]            = (imgData[p]     / 255.0 - MEAN[0]) / STD[0];
+      floatData[area + i]     = (imgData[p + 1] / 255.0 - MEAN[1]) / STD[1];
+      floatData[2 * area + i] = (imgData[p + 2] / 255.0 - MEAN[2]) / STD[2];
+    }
+    return new ort.Tensor('float32', floatData, [1, 3, SIZE, SIZE]);
+  }
+
+  async function fetchModelBuffer(relPath, label) {
+    const url = `${RAW_BASE}/${relPath}`;
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '5%';
+    setStatus(`Downloading ${label}...`, 'busy');
+
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} while loading ${relPath}`);
+    const total = Number(resp.headers.get('content-length')) || 0;
+    if (!resp.body || !total) {
+      const buf = await resp.arrayBuffer();
+      progressFill.style.width = '100%';
+      return new Uint8Array(buf);
+    }
+    const reader = resp.body.getReader();
+    const chunks = [];
+    let received = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      received += value.length;
+      const pct = Math.min(100, Math.round((received / total) * 100));
+      progressFill.style.width = `${pct}%`;
+      setStatus(`Downloading ${label}... ${pct}%`, 'busy');
+    }
+    const merged = new Uint8Array(received);
+    let offset = 0;
+    for (const c of chunks) { merged.set(c, offset); offset += c.length; }
+    return merged;
+  }
+
+  async function getSession(m) {
+    if (sessionCache.has(m.file)) return sessionCache.get(m.file);
+    const bytes = await fetchModelBuffer(m.file, m.name);
+    setStatus(`Initializing ONNX session for ${m.name}...`, 'busy');
+    let sess = null;
+    if (hasWebGPU) {
+      try {
+        sess = await ort.InferenceSession.create(bytes, { executionProviders: ['webgpu', 'wasm'] });
+        activeProvider = 'WebGPU / WASM';
+      } catch (_) {
+        sess = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] });
+        activeProvider = 'WASM (CPU)';
+      }
+    } else {
+      sess = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] });
+      activeProvider = 'WASM (CPU)';
+    }
+    providerBadge.textContent = activeProvider;
+    progressWrap.style.display = 'none';
+    sessionCache.set(m.file, sess);
+    return sess;
+  }
+
+  async function inferMask(m, inputTensor) {
+    const sess = await getSession(m);
+    const inName = sess.inputNames[0];
+    const outName = sess.outputNames[0];
+    const t0 = performance.now();
+    const results = await sess.run({ [inName]: inputTensor });
+    const ms = performance.now() - t0;
+    const logits = results[outName].data; // [1, 3, 512, 512]
+    const area = SIZE * SIZE;
+    const mask = new Uint8Array(area);
+    let c0 = 0, c1 = 0, c2 = 0;
+    for (let i = 0; i < area; i++) {
+      const v0 = logits[i];
+      const v1 = logits[area + i];
+      const v2 = logits[2 * area + i];
+      if (v1 >= v0 && v1 >= v2) { mask[i] = 1; c1++; }
+      else if (v2 >= v0 && v2 >= v1) { mask[i] = 2; c2++; }
+      else { mask[i] = 0; c0++; }
+    }
+    return {
+      mask,
+      ms,
+      pctSoil: (c0 / area) * 100,
+      pctCrop: (c1 / area) * 100,
+      pctWeed: (c2 / area) * 100
+    };
+  }
+
+  function renderMaskToCanvas(targetCanvas, mask, opacity01, filterMode) {
+    const ctx = targetCanvas.getContext('2d');
+    const baseData = ctxInput.getImageData(0, 0, SIZE, SIZE).data;
+    const outImg = ctx.createImageData(SIZE, SIZE);
+    const d = outImg.data;
+    const area = SIZE * SIZE;
+
+    for (let i = 0; i < area; i++) {
+      const p = i * 4;
+      const cls = mask[i];
+      if (filterMode === 'mask') {
+        if (cls === 1) { d[p] = 22; d[p+1] = 163; d[p+2] = 74; }
+        else if (cls === 2) { d[p] = 220; d[p+1] = 38; d[p+2] = 38; }
+        else { d[p] = 15; d[p+1] = 23; d[p+2] = 42; }
+        d[p+3] = 255;
+        continue;
+      }
+      let r = baseData[p], g = baseData[p+1], b = baseData[p+2];
+      let cr = r, cg = g, cb = b, a = 0;
+      if (cls === 1 && (filterMode === 'all' || filterMode === 'crop')) {
+        cr = 34; cg = 197; cb = 94; a = opacity01;
+      } else if (cls === 2 && (filterMode === 'all' || filterMode === 'weed')) {
+        cr = 239; cg = 68; cb = 68; a = opacity01;
+      }
+      d[p]   = Math.round(r * (1 - a) + cr * a);
+      d[p+1] = Math.round(g * (1 - a) + cg * a);
+      d[p+2] = Math.round(b * (1 - a) + cb * a);
+      d[p+3] = 255;
+    }
+    ctx.putImageData(outImg, 0, 0);
+  }
+
+  function renderDiffCanvas(maskA, maskB) {
+    const ctx = canvasArenaDiff.getContext('2d');
+    const baseData = ctxInput.getImageData(0, 0, SIZE, SIZE).data;
+    const outImg = ctx.createImageData(SIZE, SIZE);
+    const d = outImg.data;
+    const area = SIZE * SIZE;
+    let diffCnt = 0;
+    for (let i = 0; i < area; i++) {
+      const p = i * 4;
+      if (maskA[i] !== maskB[i]) {
+        diffCnt++;
+        d[p] = 245; d[p+1] = 158; d[p+2] = 11; d[p+3] = 255;
+      } else {
+        const gray = Math.round(0.299 * baseData[p] + 0.587 * baseData[p+1] + 0.114 * baseData[p+2]) * 0.45;
+        d[p] = gray; d[p+1] = gray; d[p+2] = gray; d[p+3] = 255;
+      }
+    }
+    ctx.putImageData(outImg, 0, 0);
+    document.getElementById('arenaDiffPct').textContent = `${((diffCnt / area) * 100).toFixed(2)}% diff`;
+  }
+
+  function redrawVisuals() {
+    const op = Number(opacitySlider.value) / 100;
+    if (mode === 'single' && lastMaskA) {
+      renderMaskToCanvas(canvasOverlay, lastMaskA, op, activeFilter);
+    } else if (mode === 'arena' && lastMaskA && lastMaskB) {
+      renderMaskToCanvas(canvasArenaA, lastMaskA, op, activeFilter);
+      renderMaskToCanvas(canvasArenaB, lastMaskB, op, activeFilter);
+      renderDiffCanvas(lastMaskA, lastMaskB);
+    }
+  }
+
+  function updateComposition(res) {
+    document.getElementById('pctCrop').textContent = `${res.pctCrop.toFixed(2)}%`;
+    document.getElementById('pctWeed').textContent = `${res.pctWeed.toFixed(2)}%`;
+    document.getElementById('pctSoil').textContent = `${res.pctSoil.toFixed(2)}%`;
+    document.getElementById('barCrop').style.width = `${Math.min(100, res.pctCrop * 2.5)}%`;
+    document.getElementById('barWeed').style.width = `${Math.min(100, res.pctWeed * 2.5)}%`;
+    document.getElementById('barSoil').style.width = `${res.pctSoil}%`;
+  }
+
+  async function runInference() {
+    if (!currentImg) return;
+    runBtn.disabled = true;
+    try {
+      const tensor = buildInputTensor();
+      const mA = getModel(modelASelect);
+      updateSpecCard(mA);
+
+      if (mode === 'single') {
+        setStatus(`Running ${mA.name}...`, 'busy');
+        const resA = await inferMask(mA, tensor);
+        lastMaskA = resA.mask;
+        document.getElementById('lblRightPane').textContent = mA.name;
+        document.getElementById('kpiLatency').textContent = `${resA.ms.toFixed(1)} ms`;
+        document.getElementById('kpiFps').textContent = `Estimated FPS: ${(1000 / Math.max(1, resA.ms)).toFixed(1)}`;
+        document.getElementById('kpiCache').textContent = 'Cached in memory';
+        updateComposition(resA);
+        redrawVisuals();
+        setStatus(`Done — ${mA.name} finished in ${resA.ms.toFixed(1)} ms (${activeProvider}).`, 'ok');
+      } else {
+        const mB = getModel(modelBSelect);
+        setStatus(`Running Model A (${mA.name})...`, 'busy');
+        const resA = await inferMask(mA, tensor);
+        setStatus(`Running Model B (${mB.name})...`, 'busy');
+        const resB = await inferMask(mB, tensor);
+        lastMaskA = resA.mask;
+        lastMaskB = resB.mask;
+
+        document.getElementById('arenaNameA').textContent = mA.name;
+        document.getElementById('arenaMsA').textContent = `${resA.ms.toFixed(1)} ms`;
+        document.getElementById('arenaNameB').textContent = mB.name;
+        document.getElementById('arenaMsB').textContent = `${resB.ms.toFixed(1)} ms`;
+        document.getElementById('kpiLatency').textContent = `${resA.ms.toFixed(1)} vs ${resB.ms.toFixed(1)} ms`;
+        document.getElementById('kpiFps').textContent = `A: ${(1000/Math.max(1,resA.ms)).toFixed(1)} · B: ${(1000/Math.max(1,resB.ms)).toFixed(1)} FPS`;
+        document.getElementById('kpiCache').textContent = 'Both cached';
+        updateComposition(resA);
+        redrawVisuals();
+        setStatus(`Arena done — A: ${resA.ms.toFixed(1)} ms | B: ${resB.ms.toFixed(1)} ms.`, 'ok');
+      }
+    } catch (err) {
+      console.error(err);
+      progressWrap.style.display = 'none';
+      setStatus(`Error: ${err.message}`, 'err');
+    } finally {
+      runBtn.disabled = false;
+    }
+  }
+
+  // Split slider interaction
+  let dragging = false;
+  function setSplit(clientX) {
+    const rect = splitStage.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    overlayWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    splitHandle.style.left = `${pct}%`;
+  }
+  splitHandle.addEventListener('pointerdown', e => { dragging = true; splitHandle.setPointerCapture(e.pointerId); });
+  splitStage.addEventListener('pointerdown', e => { dragging = true; setSplit(e.clientX); });
+  window.addEventListener('pointermove', e => { if (dragging) setSplit(e.clientX); });
+  window.addEventListener('pointerup', () => { dragging = false; });
+
+  // Tabs
+  document.getElementById('tabSingle').addEventListener('click', () => {
+    mode = 'single';
+    document.getElementById('tabSingle').classList.add('active');
+    document.getElementById('tabArena').classList.remove('active');
+    document.getElementById('singleView').classList.remove('hidden');
+    document.getElementById('arenaView').classList.add('hidden');
+    wrapModelB.classList.add('hidden');
+    lblModelA.textContent = 'Model';
+  });
+  document.getElementById('tabArena').addEventListener('click', () => {
+    mode = 'arena';
+    document.getElementById('tabArena').classList.add('active');
+    document.getElementById('tabSingle').classList.remove('active');
+    document.getElementById('arenaView').classList.remove('hidden');
+    document.getElementById('singleView').classList.add('hidden');
+    wrapModelB.classList.remove('hidden');
+    lblModelA.textContent = 'Model A (Primary)';
+  });
+
+  // Track & Model events
+  trackSelect.addEventListener('change', onTrackChange);
+  modelASelect.addEventListener('change', () => updateSpecCard(getModel(modelASelect)));
+  runBtn.addEventListener('click', runInference);
+
+  // Opacity & filter pills
+  opacitySlider.addEventListener('input', () => {
+    opacityVal.textContent = `${opacitySlider.value}%`;
+    redrawVisuals();
+  });
+  document.querySelectorAll('#viewFilterGroup .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#viewFilterGroup .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      redrawVisuals();
+    });
+  });
+
+  // Sample gallery
+  document.querySelectorAll('.sample-chip').forEach(chip => {
+    chip.addEventListener('click', async () => {
+      document.querySelectorAll('.sample-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      await loadImageFromURL(chip.dataset.src);
+      runInference();
+    });
+  });
+
+  // File upload + drag & drop
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  function handleFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    document.querySelectorAll('.sample-chip').forEach(c => c.classList.remove('active'));
+    const url = URL.createObjectURL(file);
+    loadImageFromURL(url).then(() => runInference());
+  }
+  fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
+  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    handleFile(e.dataTransfer.files[0]);
+  });
+
+  // Downloads
+  function triggerDownload(canvas, filename) {
+    const a = document.createElement('a');
+    a.download = filename;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  }
+  document.getElementById('btnDlOverlay').addEventListener('click', () => {
+    if (!lastMaskA) return;
+    triggerDownload(mode === 'single' ? canvasOverlay : canvasArenaA, `${getModel(modelASelect).id}_overlay.png`);
+  });
+  document.getElementById('btnDlMask').addEventListener('click', () => {
+    if (!lastMaskA) return;
+    const tmp = document.createElement('canvas');
+    tmp.width = SIZE; tmp.height = SIZE;
+    renderMaskToCanvas(tmp, lastMaskA, 1.0, 'mask');
+    triggerDownload(tmp, `${getModel(modelASelect).id}_mask.png`);
+  });
+
+  // Init
+  onTrackChange();
+  loadImageFromURL('samples/cwfid_025.jpg').then(() => {
+    setStatus('Sample CWFID #025 loaded — click "Run Inference" to segment in browser.', 'ok');
+  });
+</script>
+</body>
+</html>
