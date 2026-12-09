@@ -17,6 +17,19 @@
 
 ---
 
+## Live Interactive Web Demo
+
+Try all trained models directly in your browser (100% client-side via **ONNX Runtime Web** — WebGPU / WebAssembly, zero server upload):
+
+> **Launch Demo:** [https://indraagustian.github.io/fresnet/](https://indraagustian.github.io/fresnet/)
+
+* **16 Trained `opset=12` ONNX Models (`512 × 512`, verified 100% `argmax` parity with PyTorch):**
+  * **CWFID Track (13 models):** 3 FRES-Net width tiers (`Micro`, `Standard`, `Wide`) + 10 lightweight SOTA baselines (`MFRWF-CWF`, `ERFNet`, `PIDNet-S`, `SegNeXt-T`, `BiSeNetV2`, `EfficientViT-B0`, `HybridCNNTrans`, `TopFormer-T`, `Fast-SCNN`, `SegFormer-B0`).
+  * **PhenoBench Track (3 models):** Blind-test-verified FRES-Net width tiers (`Micro`, `Standard`, `Wide`).
+* **Interactive Tools:** Single-model before/after split slider, **Side-by-Side Arena (`A vs B`)** with pixel-level **Disagreement Map**, 5 held-out test samples per track + custom image drag-and-drop, class isolation filters, PNG export, and live browser latency telemetry alongside paper benchmarks.
+
+---
+
 ## Key Highlights
 
 * **Asymmetric Capacity Allocation & Parametric Width Scaling ($w \in \{0.33, 1.00, 3.00\}$):** Rapid stride-8 Learning-to-Downsample (LTD) stem (`1.2%` of nominal params), three-block dilated 1D Global Feature Extractor (`31.4%`, $d=\{1,2,4\}$), dual-stage channel-gated Feature Fusion Module (FFM, `33.3%`, incorporating Efficient Channel Attention, ECA), and pruned factorized transposed decoder (`34.1%`, fixed `64 → 16 → 3`).
