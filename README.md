@@ -18,17 +18,17 @@
 
 ## Key Highlights
 
-* **Asymmetric Capacity Allocation & Parametric Width Scaling ($w \in \{0.33, 1.00, 3.00\}$):** Rapid stride-8 Learning-to-Downsample (LTD) stem (`1.2%` of nominal params), three-block dilated 1D Global Feature Extractor (`31.4%`, $d=\{1,2,4\}$), dual-gated Efficient Channel Attention (ECA) Feature Fusion Module (`33.3%`), and pruned factorized transposed decoder (`34.1%`, fixed `64 → 16 → 3`).
+* **Asymmetric Capacity Allocation & Parametric Width Scaling ($w \in \{0.33, 1.00, 3.00\}$):** Rapid stride-8 Learning-to-Downsample (LTD) stem (`1.2%` of nominal params), three-block dilated 1D Global Feature Extractor (`31.4%`, $d=\{1,2,4\}$), dual-stage channel-gated Feature Fusion Module (FFM, `33.3%`, incorporating Efficient Channel Attention, ECA), and pruned factorized transposed decoder (`34.1%`, fixed `64 → 16 → 3`).
   * **FRES-Net Micro (`w=0.33`):** `0.178M` params (`0.70 MB` ONNX), `6.52 GFLOPs` ($512 \times 512$)
   * **FRES-Net Standard (`w=1.00`, nominal):** `0.554M` params (`2.13 MB` ONNX), `10.88 GFLOPs` ($512 \times 512$)
   * **FRES-Net Wide (`w=3.00`):** `3.598M` params (`13.73 MB` ONNX), `38.96 GFLOPs` ($512 \times 512$)
-* **Zero-Overhead Training Regularization:** Foreground-anchored Pixel Contrastive Learning (PCL, $\tau=0.1$) cuts crop-as-weed phytotoxicity error by **`-7.06 pp`** and raises 10-px overlap crop IoU by **`+7.07 pp`** on CWFID (`A7 → A6`) at **`+0` inference parameters and `+0` GFLOPs**.
+* **Zero-Overhead Training Regularization:** Foreground-anchored Pixel Contrastive Learning (PCL, $\tau=0.1$) cuts crop-as-weed phytotoxicity error by **`7.06 pp`** and raises 10-px overlap crop IoU by **`+7.07 pp`** on CWFID (`A7 → A6`) at **`+0` inference parameters and `+0` GFLOPs**.
 * **CWFID (2015) Unified 14-Model From-Scratch Benchmark (`45/6/9` Quantile-$L_1$ Stratified Split):**
   * **Standard (`w=1.00`):** **`78.65%`** test mIoU (`60.49%` crop, `76.94%` weed, PDR `7.23`), leading all `<1M` models and beating ultra-fast baselines by `+5.80` to `+18.56 pp` on `5–15 px` near-crop weed IoU.
   * **Wide (`w=3.00`):** **`82.39%`** test mIoU (`74.30%` $\mathrm{mIoU}_{\mathrm{cw}}$, lowest compression slope $\mathrm{RTR}=0.0719$ vs. `51.826M` DeepLabV3+ MiT-B3).
 * **PhenoBench (2024) Official CodaBench Multi-Season Blind Test ($N_{\mathrm{test}}=693$):**
-  * **Standard (`w=1.00`, ID `931902`):** **`84.41%`** blind-test mIoU (`86.62%` open val), within `-3.24 pp` of `266.2M`-parameter DINOv2 Poly HL at **`2.7×–41×` higher Performance Density Ratio** (`PDR = 7.76`).
-  * **Wide (`w=3.00`):** **`84.70%`** overall blind-test mIoU and **`82.90%`** unseen 2021 mIoU (cutting inter-annual mIoU erosion to **`-1.98 pp`** and lifting unseen 2021 weed IoU by `+8.56 pp`).
+  * **Standard (`w=1.00`, ID `931902`):** **`84.41%`** blind-test mIoU (`86.62%` open val), within `3.24 pp` of `266.2M`-parameter DINOv2 Poly HL at **`2.7×–41×` higher Performance Density Ratio** than larger official and foundation baselines (`PDR = 7.76`).
+  * **Wide (`w=3.00`):** **`84.70%`** overall blind-test mIoU and **`82.90%`** unseen 2021 mIoU (cutting inter-annual mIoU erosion to **`1.98 pp`** and lifting unseen 2021 weed IoU by `+8.56 pp`).
 * **Cross-Hardware Profiling (`512 × 512`, `bs=1`):**
   * **NVIDIA L4 (FP32):** `221.67 FPS` (`4.51 ms`, Micro), `211.06 FPS` (`4.74 ms`, Standard), `210.49 FPS` (`4.75 ms`, Wide).
   * **NVIDIA Jetson Nano 4GB (NV Power Mode `5W`, TensorRT `8.2.1` FP16):** **`18.58 FPS`** (`53.81 ms`, `3.71 W`, `199.6 mJ/frame` Micro) and **`12.67 FPS`** (`78.91 ms`, `3.83 W`, `302.2 mJ/frame` Standard).
@@ -135,11 +135,11 @@ If you use this codebase, pretrained weights, ONNX models, or the stratified CWF
 
 ```bibtex
 @misc{agustian2026fresnet,
-  title        = {{FRES-Net}: An efficient dilated factorized network with dual-gated fusion for crop--weed semantic segmentation},
+  title        = {{FRES-Net}: A fast residual efficient segmentation network with dilated factorized blocks and dual-gated fusion for crop--weed segmentation},
   author       = {Agustian, Indra and Ardiyanto, Igi and Wibirama, Sunu and Faurina, Ruvita},
   year         = {2026},
   howpublished = {\url{https://github.com/indraagustian/fresnet}},
-  note         = {Official PyTorch implementation, ONNX edge models, and reproducibility artifacts (manuscript on progress)}
+  note         = {Official PyTorch implementation, ONNX edge models, and reproducibility artifacts (manuscript under review)}
 }
 ```
 
